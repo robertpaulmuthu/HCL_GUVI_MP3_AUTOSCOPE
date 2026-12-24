@@ -933,39 +933,25 @@ elif selected == "Market Clustering":
             ]
         )
 
-    st.markdown(
-        f"""
-        <div style="
-            background: linear-gradient(135deg, #102B4C, #15365B);
-            border: 2px solid #D4AF37;
-            border-radius: 12px;
-            padding: 16px 22px;
-            margin: 15px 0 25px 0;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.20);
-        ">
-            <div style="
-                color: #D4AF37;
-                font-size: 13px;
-                font-weight: 600;
-                letter-spacing: 1px;
-                margin-bottom: 8px;
-            ">
-                CURRENT CLUSTERING SELECTION
-            </div>
-
-            <div style="
-                color: #FFFFFF;
-                font-size: 18px;
-                font-weight: bold;
-            ">
-                {clustering_algorithm}
-                <span style="color: #D4AF37;"> | </span>
-                {visualization_method} Visualization
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
+st.markdown(
+    """
+    <div style="
+        background-color: #102B4C;
+        color: white;
+        padding: 20px;
+        border: 2px solid #D4AF37;
+        border-radius: 12px;
+        text-align: center;
+    ">
+        <h3 style="color: #D4AF37;">
+            CURRENT CLUSTERING SELECTION
+        </h3>
+        <h2 style="color: white;">
+            K-Means | PCA Visualization
+        </h2>
+    </div>
+    """,
+    unsafe_allow_html=True
     )
 
     # Select cluster labels based on algorithm
