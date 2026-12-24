@@ -382,16 +382,47 @@ if selected == "Home":
 
     st.subheader("UK Used Car Market Overview")
 
+
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.metric("TOTAL CARS", f"{len(data):,}")
+        st.markdown(
+            f"""
+            <div style="text-align:center;">
+                <p style="color:#E5C76B;font-size:16px;font-weight:bold;">
+                    TOTAL CARS
+                </p>
+                <h2 style="color:white;">{len(data):,}</h2>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
     with col2:
-        st.metric("CAR BRANDS", f"{data['brand'].nunique():,}")
+        st.markdown(
+            f"""
+            <div style="text-align:center;">
+                <p style="color:#E5C76B;font-size:16px;font-weight:bold;">
+                    CAR BRANDS
+                </p>
+                <h2 style="color:white;">{data['brand'].nunique():,}</h2>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
     with col3:
-        st.metric("CAR MODELS", f"{data['model'].nunique():,}")
+        st.markdown(
+            f"""
+            <div style="text-align:center;">
+                <p style="color:#E5C76B;font-size:16px;font-weight:bold;">
+                    CAR MODELS
+                </p>
+                <h2 style="color:white;">{data['model'].nunique():,}</h2>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
     st.divider()
 
