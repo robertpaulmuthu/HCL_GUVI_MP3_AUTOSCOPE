@@ -365,22 +365,22 @@ with st.sidebar:
 
 if selected == "Home":
 
-st.markdown("""
-<div style="
-    background-color:#15365B;
-    padding:30px;
-    border-radius:15px;
-    border:1px solid #D4AF37;
-">
-    <h1 style="color:#E5C76B;">Welcome to AutoScope</h1>
+    st.markdown("""
+    <div style="
+        background-color:#15365B;
+        padding:30px;
+        border-radius:15px;
+        border:1px solid #D4AF37;
+    ">
+        <h1 style="color:#E5C76B;">Welcome to AutoScope</h1>
 
-    <p style="color:white;font-size:17px;">
-        Explore the UK used car market through Machine Learning.
-        Predict vehicle resale prices and discover meaningful
-        vehicle segments using data-driven analytics.
-    </p>
-</div>
-""", unsafe_allow_html=True)
+        <p style="color:white;font-size:17px;">
+            Explore the UK used car market through Machine Learning.
+            Predict vehicle resale prices and discover meaningful
+            vehicle segments using data-driven analytics.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.subheader("UK Used Car Market Overview")
 
