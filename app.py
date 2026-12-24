@@ -799,6 +799,23 @@ elif selected == "Market Segmentation":
                     hide_index=True
                 )
 
+                st.subheader("Cluster Distribution")
+
+                cluster_counts = (
+                    data["KMeans_Cluster"]
+                    .value_counts()
+                    .sort_index()
+                )
+
+                st.bar_chart(cluster_counts)
+
+                st.write("Cluster-wise Vehicle Count:")
+
+                st.dataframe(
+                    cluster_counts.rename("Number of Cars"),
+                    use_container_width=True
+                )
+
         except Exception as e:
 
             st.error(f"Segmentation error: {e}")
