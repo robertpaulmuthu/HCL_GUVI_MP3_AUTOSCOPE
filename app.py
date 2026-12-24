@@ -908,6 +908,12 @@ elif selected == "Market Clustering":
         "dimensionality reduction techniques."
     )
 
+    st.markdown("---")
+
+    # ==================================================
+    # CLUSTERING CONFIGURATION
+    # ==================================================
+
     st.subheader("Clustering Configuration")
 
     col1, col2 = st.columns(2)
@@ -920,7 +926,8 @@ elif selected == "Market Clustering":
                 "K-Means",
                 "Agglomerative Clustering",
                 "DBSCAN"
-            ]
+            ],
+            key="market_clustering_algorithm"
         )
 
     with col2:
@@ -930,57 +937,70 @@ elif selected == "Market Clustering":
             [
                 "PCA",
                 "t-SNE"
-            ]
+            ],
+            key="market_visualization_method"
         )
+
+    # ==================================================
+    # CURRENT SELECTION DISPLAY
+    # ==================================================
 
     st.markdown(
         f"""
         <div style="
             background: linear-gradient(135deg, #102B4C, #15365B);
             border: 2px solid #D4AF37;
-            border-radius: 12px;
-            padding: 16px 22px;
-            margin: 15px 0 25px 0;
+            border-radius: 14px;
+            padding: 20px;
+            margin: 18px 0 25px 0;
             text-align: center;
             box-shadow: 0 4px 12px rgba(0,0,0,0.20);
         ">
+
             <div style="
                 color: #D4AF37;
                 font-size: 13px;
-                font-weight: 600;
-                letter-spacing: 1px;
-                margin-bottom: 8px;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                margin-bottom: 10px;
             ">
                 CURRENT CLUSTERING SELECTION
             </div>
 
             <div style="
                 color: #FFFFFF;
-                font-size: 18px;
-                font-weight: bold;
+                font-size: 21px;
+                font-weight: 700;
             ">
                 {clustering_algorithm}
                 <span style="color: #D4AF37;"> | </span>
                 {visualization_method} Visualization
             </div>
+
         </div>
         """,
         unsafe_allow_html=True
     )
-    
-    # Select cluster labels based on algorithm
+
+    # ==================================================
+    # SELECT CLUSTER LABELS
+    # ==================================================
 
     if clustering_algorithm == "K-Means":
+
         cluster_column = "KMeans_Cluster"
 
     elif clustering_algorithm == "Agglomerative Clustering":
+
         cluster_column = "Agglomerative_Cluster"
 
     else:
+
         cluster_column = "DBSCAN_Cluster"
 
-
-    # Select visualization coordinates
+    # ==================================================
+    # SELECT VISUALIZATION COORDINATES
+    # ==================================================
 
     if visualization_method == "PCA":
 
@@ -992,17 +1012,23 @@ elif selected == "Market Clustering":
         x_column = "TSNE_1"
         y_column = "TSNE_2"
 
-
-    # Prepare visualization data
+    # ==================================================
+    # PREPARE VISUALIZATION DATA
+    # ==================================================
 
     plot_df = clustering_visualization_df[
         [x_column, y_column, cluster_column]
     ].copy()
 
-    plot_df["Cluster"] = plot_df[cluster_column].astype(str)
+    plot_df["Cluster"] = plot_df[
+        cluster_column
+    ].astype(str)
 
+    # ==================================================
+    # DISPLAY CLUSTER VISUALIZATION
+    # ==================================================
 
-    # Display scatter plot
+    st.markdown("---")
 
     st.subheader(
         f"{clustering_algorithm} - {visualization_method} Visualization"
@@ -1015,7 +1041,6 @@ elif selected == "Market Clustering":
         color="Cluster",
         size=20
     )
-
 
     # ==================================================
     # CLUSTER DISTRIBUTION
