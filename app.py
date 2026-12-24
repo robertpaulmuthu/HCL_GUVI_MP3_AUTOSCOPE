@@ -21,9 +21,8 @@ st.set_page_config(
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
-
 # ==================================================
-# 2. ROYAL NAVY BLUE + GOLD THEME
+# 2. ROYAL NAVY BLUE AND GOLD THEME
 # ==================================================
 
 def add_royal_theme():
@@ -34,201 +33,165 @@ def add_royal_theme():
         "?q=80&w=2070&auto=format&fit=crop"
     )
 
-    st.markdown(f"""
-    <style>
+    st.markdown(
+        f"""
+        <style>
 
-    /* MAIN BACKGROUND */
+        .stApp {{
+            background-image:
+                linear-gradient(
+                    rgba(7, 12, 23, 0.91),
+                    rgba(7, 12, 23, 0.94)
+                ),
+                url("{bg_img}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #F5F5F5;
+        }}
 
-    .stApp {{
-        background:
-            linear-gradient(
-                135deg,
-                rgba(7, 24, 48, 0.88),
-                rgba(11, 39, 72, 0.91)
-            ),
-            url("{bg_img}");
+        [data-testid="stHeader"] {{
+            background: transparent !important;
+        }}
 
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-        color: #FFFFFF;
-    }}
+        [data-testid="stToolbar"] {{
+            right: 1rem;
+        }}
 
-    [data-testid="stHeader"] {{
-        background: transparent !important;
-    }}
+        .block-container {{
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }}
 
-    [data-testid="stToolbar"] {{
-        right: 1rem;
-    }}
+        /* SIDEBAR */
 
-    .block-container {{
-        padding-top: 2rem;
-        padding-bottom: 2rem;
-    }}
+        section[data-testid="stSidebar"] {{
+            background-color: rgba(8, 14, 27, 0.98);
+            border-right: 1px solid rgba(212, 175, 55, 0.4);
+        }}
 
-    /* SIDEBAR */
+        .sidebar-title {{
+            text-align: center;
+            color: #D4AF37;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }}
 
-    section[data-testid="stSidebar"] {{
-        background-color: rgba(10, 35, 65, 0.98);
-        border-right: 1px solid rgba(212, 175, 55, 0.55);
-    }}
+        .sidebar-subtitle {{
+            text-align: center;
+            color: #A0AABF;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }}
 
-    .sidebar-title {{
-        text-align: center;
-        color: #E5C76B;
-        font-size: 29px;
-        font-weight: 800;
-        letter-spacing: 2px;
-        margin-bottom: 5px;
-    }}
+        /* HEADINGS */
 
-    .sidebar-subtitle {{
-        text-align: center;
-        color: #C1D1E5;
-        font-size: 12px;
-        letter-spacing: 1px;
-        margin-bottom: 25px;
-    }}
+        h1, h2, h3 {{
+            color: #D4AF37 !important;
+            font-weight: 700 !important;
+        }}
 
-    /* HEADINGS */
+        p, label, li {{
+            color: #E0E5ED;
+        }}
 
-    h1, h2, h3 {{
-        color: #E5C76B !important;
-        font-weight: 700 !important;
-    }}
+        /* ROYAL CARDS */
 
-    p, label, li {{
-        color: #F0F4FA;
-    }}
+        .royal-card {{
+            background: linear-gradient(
+                135deg, #15365B, #102B4C
+            );
+            border: 1px solid #D4AF37;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            margin-bottom: 18px;
+        }}
 
-    /* ROYAL BLUE CARDS */
+        .royal-card p {{
+            color: #D5DCE8;
+            font-size: 15px;
+        }}
 
-    .royal-card {{
-        background: linear-gradient(
-            135deg,
-            rgba(21, 54, 91, 0.96),
-            rgba(13, 42, 75, 0.96)
-        );
+        /* METRIC CARDS */
 
-        border: 1px solid rgba(212, 175, 55, 0.45);
-        border-radius: 15px;
-        padding: 22px;
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-        margin-bottom: 18px;
-    }}
+        div[data-testid="stMetric"] {{
+            background: linear-gradient(
+                135deg, #15365B, #102B4C
+            );
+            border: 1px solid #D4AF37;
+            border-radius: 14px;
+            padding: 22px;
+            text-align: center;
+        }}
 
-    .royal-card p {{
-        color: #DCE7F5;
-        font-size: 15px;
-    }}
+        div[data-testid="stMetricLabel"] {{
+            justify-content: center;
+            color: #E5C76B !important;
+        }}
 
-    /* METRICS */
+        div[data-testid="stMetricLabel"] p {{
+            color: #E5C76B !important;
+            font-weight: bold;
+        }}
 
-    [data-testid="stMetric"] {{
-        background: rgba(19, 52, 88, 0.94);
-        border: 1px solid rgba(212, 175, 55, 0.50);
-        border-radius: 13px;
-        padding: 20px;
-    }}
+        div[data-testid="stMetricValue"] {{
+            justify-content: center;
+            color: #FFFFFF !important;
+            font-size: 32px !important;
+            font-weight: 750 !important;
+        }}
 
-    [data-testid="stMetricLabel"] {{
-        color: #DCE7F5 !important;
-    }}
+        /* INPUTS */
 
-    [data-testid="stMetricValue"] {{
-        color: #E5C76B !important;
-        font-size: 30px !important;
-        font-weight: 750 !important;
-    }}
+        .stSelectbox label,
+        .stNumberInput label {{
+            color: #F0DFA8 !important;
+            font-weight: 600;
+        }}
 
-    /* INPUTS */
+        /* BUTTONS */
 
-    .stSelectbox label,
-    .stNumberInput label {{
-        color: #F2DFA6 !important;
-        font-weight: 600;
-    }}
+        div.stButton > button,
+        div.stFormSubmitButton > button {{
+            background: linear-gradient(
+                90deg, #B8860B, #D4AF37, #F1C40F
+            );
+            color: #0B101D !important;
+            font-weight: 800;
+            border: none;
+            border-radius: 9px;
+            min-height: 45px;
+            transition: all 0.3s ease;
+        }}
 
-    .stSelectbox div[data-baseweb="select"] > div,
-    .stNumberInput input {{
-        background-color: #15365B !important;
-        color: #FFFFFF !important;
-        border-color: rgba(212, 175, 55, 0.45) !important;
-    }}
+        div.stButton > button:hover,
+        div.stFormSubmitButton > button:hover {{
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+            transform: scale(1.01);
+        }}
 
-    /* BUTTONS */
+        hr {{
+            border-color: rgba(212, 175, 55, 0.35);
+        }}
 
-    div.stButton > button,
-    div.stFormSubmitButton > button {{
-        background: linear-gradient(
-            90deg,
-            #B8860B,
-            #D4AF37,
-            #F2D675
-        );
+        .footer {{
+            text-align: center;
+            color: #A0AABF;
+            font-size: 13px;
+            padding: 25px 0 10px 0;
+        }}
 
-        color: #102B4C !important;
-        font-weight: 800;
-        border: none;
-        border-radius: 9px;
-        min-height: 45px;
-        transition: all 0.3s ease;
-    }}
-
-    div.stButton > button:hover,
-    div.stFormSubmitButton > button:hover {{
-        box-shadow: 0 0 18px rgba(212, 175, 55, 0.55);
-        transform: scale(1.01);
-    }}
-
-    /* DATAFRAME */
-
-    [data-testid="stDataFrame"] {{
-        border: 1px solid rgba(212, 175, 55, 0.35);
-        border-radius: 10px;
-    }}
-
-    /* DIVIDER */
-
-    hr {{
-        border-color: rgba(212, 175, 55, 0.40);
-    }}
-
-    /* FOOTER */
-
-    .footer {{
-        text-align: center;
-        color: #C1D1E5;
-        font-size: 13px;
-        padding: 25px 0 10px 0;
-    }}
-
-div[data-testid="stMetric"] {
-    background: linear-gradient(135deg, #15365B, #102B4C);
-    border: 1px solid #D4AF37;
-    border-radius: 14px;
-    padding: 22px;
-    text-align: center;
-}
-
-div[data-testid="stMetricLabel"] {
-    justify-content: center;
-    color: #E5C76B !important;
-}
-
-div[data-testid="stMetricValue"] {
-    justify-content: center;
-    color: #FFFFFF !important;
-    font-size: 32px;
-}
-
-    </style>
-    """, unsafe_allow_html=True)
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
 
 
 add_royal_theme()
-
 
 
 # ==================================================
@@ -295,9 +258,11 @@ def load_clustering_assets():
 # ==================================================
 
 try:
+
     data = load_data()
 
 except Exception as e:
+
     st.error(f"Dataset loading error: {e}")
     st.stop()
 
@@ -378,7 +343,6 @@ with st.sidebar:
     )
 
 
-
 # ==================================================
 # 8. HOME PAGE
 # ==================================================
@@ -404,13 +368,22 @@ if selected == "Home":
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.metric("TOTAL CARS", f"{len(data):,}")
+        st.metric(
+            "TOTAL CARS",
+            f"{len(data):,}"
+        )
 
     with col2:
-        st.metric("CAR BRANDS", f"{data['brand'].nunique():,}")
+        st.metric(
+            "CAR BRANDS",
+            f"{data['brand'].nunique():,}"
+        )
 
     with col3:
-        st.metric("CAR MODELS", f"{data['model'].nunique():,}")
+        st.metric(
+            "CAR MODELS",
+            f"{data['model'].nunique():,}"
+        )
 
     st.divider()
 
@@ -419,40 +392,44 @@ if selected == "Home":
     col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown(
-            "<div style='background:#15365B;padding:25px;"
-            "border-radius:14px;border:1px solid #D4AF37;"
-            "margin-bottom:18px;'>"
-            "<h3 style='color:#E5C76B;'>💷 Price Prediction</h3>"
-            "<p style='color:white;'>Estimate used car resale prices "
-            "using our trained Random Forest Regression model.</p>"
-            "</div>"
-            "<div style='background:#15365B;padding:25px;"
-            "border-radius:14px;border:1px solid #D4AF37;'>"
-            "<h3 style='color:#E5C76B;'>📊 Market Segmentation</h3>"
-            "<p style='color:white;'>Discover vehicle groups "
-            "identified using K-Means clustering.</p>"
-            "</div>",
-            unsafe_allow_html=True
-        )
+
+        st.markdown("""
+        <div class="royal-card">
+            <h3>💷 Price Prediction</h3>
+            <p>
+            Estimate the market price of a used car
+            using our trained Random Forest Regression model.
+            </p>
+        </div>
+
+        <div class="royal-card">
+            <h3>📊 Market Segmentation</h3>
+            <p>
+            Discover vehicle groups identified using
+            K-Means clustering.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
 
     with col2:
-        st.markdown(
-            "<div style='background:#15365B;padding:25px;"
-            "border-radius:14px;border:1px solid #D4AF37;"
-            "margin-bottom:18px;'>"
-            "<h3 style='color:#E5C76B;'>🔍 Dimensionality Reduction</h3>"
-            "<p style='color:white;'>Explore automotive data using "
-            "PCA and t-SNE techniques.</p>"
-            "</div>"
-            "<div style='background:#15365B;padding:25px;"
-            "border-radius:14px;border:1px solid #D4AF37;'>"
-            "<h3 style='color:#E5C76B;'>📈 Business Insights</h3>"
-            "<p style='color:white;'>Understand how vehicle age, "
-            "mileage and engine size relate to the market.</p>"
-            "</div>",
-            unsafe_allow_html=True
-        )
+
+        st.markdown("""
+        <div class="royal-card">
+            <h3>🔍 Dimensionality Reduction</h3>
+            <p>
+            Explore high-dimensional automotive data
+            using PCA and t-SNE.
+            </p>
+        </div>
+
+        <div class="royal-card">
+            <h3>📈 Business Insights</h3>
+            <p>
+            Understand how vehicle age, mileage,
+            engine size and other factors relate to the market.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
 
 
 # ==================================================
@@ -468,9 +445,9 @@ elif selected == "Price Prediction":
         "its UK market price in GBP."
     )
 
-    # Get actual dataset options
-
-    brands = sorted(data["brand"].dropna().unique().tolist())
+    brands = sorted(
+        data["brand"].dropna().unique().tolist()
+    )
 
     with st.form("price_prediction_form"):
 
@@ -583,7 +560,9 @@ elif selected == "Price Prediction":
 
             prediction = model.predict(transformed_data)[0]
 
-            st.success("Price prediction completed successfully!")
+            st.success(
+                "Price prediction completed successfully!"
+            )
 
             st.metric(
                 "Estimated Market Price",
@@ -615,7 +594,9 @@ elif selected == "Market Segmentation":
 
     st.subheader("Enter Vehicle Specifications")
 
-    brands = sorted(data["brand"].dropna().unique().tolist())
+    brands = sorted(
+        data["brand"].dropna().unique().tolist()
+    )
 
     with st.form("clustering_form"):
 
@@ -733,11 +714,15 @@ elif selected == "Market Segmentation":
                 kmeans_model.predict(pca_data)[0]
             )
 
-            st.success("Vehicle segmentation completed!")
+            st.success(
+                "Vehicle segmentation completed!"
+            )
 
             if cluster == 0:
 
-                st.subheader("Cluster 0 – Budget / Older Vehicles")
+                st.subheader(
+                    "Cluster 0 – Budget / Older Vehicles"
+                )
 
                 st.write(
                     "This segment generally contains older vehicles "
@@ -746,14 +731,14 @@ elif selected == "Market Segmentation":
 
             elif cluster == 1:
 
-                st.subheader("Cluster 1 – Newer / Higher-Value Vehicles")
+                st.subheader(
+                    "Cluster 1 – Newer / Higher-Value Vehicles"
+                )
 
                 st.write(
                     "This segment generally contains newer vehicles "
                     "with lower mileage and higher market prices."
                 )
-
-            # Actual cluster statistics from dataset
 
             cluster_data = data[
                 data["KMeans_Cluster"] == cluster
@@ -783,7 +768,9 @@ elif selected == "Market Segmentation":
                         f"{cluster_data['mileage'].mean():,.0f} miles"
                     )
 
-                st.write("**Popular Brands in this Segment**")
+                st.write(
+                    "**Popular Brands in this Segment**"
+                )
 
                 st.dataframe(
                     cluster_data["brand"]
