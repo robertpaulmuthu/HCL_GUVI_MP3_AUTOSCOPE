@@ -640,6 +640,18 @@ elif selected == "Price Prediction":
 
             st.subheader("📊 Why This Price?")
 
+            st.write("SHAP Diagnostic")
+
+            st.write("Transformed Data Type:", type(transformed_data))
+            st.write("Transformed Data Dtype:", transformed_data.dtype)
+
+            st.write("Model Type:", type(model))
+
+            st.write(
+                "Transformed Data Shape:",
+                transformed_data.shape
+            )
+
             explainer = shap.TreeExplainer(model)
 
             shap_values = explainer.shap_values(
