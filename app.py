@@ -1011,7 +1011,15 @@ elif selected == "Market Clustering":
 
     # Display cluster statistics
 
+
+    # Display cluster statistics
+
     col1, col2 = st.columns(2)
+
+    # Count actual clusters (excluding DBSCAN noise)
+    actual_cluster_count = plot_df[
+        plot_df["Cluster"] != "-1"
+    ]["Cluster"].nunique()
 
     with col1:
         st.metric(
@@ -1022,9 +1030,8 @@ elif selected == "Market Clustering":
     with col2:
         st.metric(
             "Number of Clusters",
-            plot_df["Cluster"].nunique()
+            actual_cluster_count
         )
-
 
 
 # ==================================================
