@@ -1055,11 +1055,24 @@ elif selected == "Market Clustering":
     ).reset_index()
 
     # Assign meaningful names for K-Means
+    # Assign meaningful cluster names
+
     if clustering_algorithm == "K-Means":
 
         cluster_names = {
             0: "Value-Focused Segment",
             1: "Premium & Modern Segment"
+        }
+
+        cluster_profile["Cluster"] = cluster_profile[
+            "Cluster"
+        ].map(cluster_names)
+
+    elif clustering_algorithm == "Agglomerative Clustering":
+
+        cluster_names = {
+            0: "Premium & Modern Segment",
+            1: "Value-Focused Segment"
         }
 
         cluster_profile["Cluster"] = cluster_profile[
@@ -1072,6 +1085,23 @@ elif selected == "Market Clustering":
         cluster_profile.round(2),
         use_container_width=True
     )
+
+
+    # Agglomerative Cluster Naming - Profile Check
+
+    if clustering_algorithm == "Agglomerative Clustering":
+
+        st.subheader("Agglomerative Cluster Profile")
+
+        st.write(
+            "Compare average price, year and mileage "
+            "to understand each cluster."
+        )
+
+        st.dataframe(
+            cluster_profile.round(2),
+            use_container_width=True
+        )
 
 # ==================================================
 # 12. FOOTER
