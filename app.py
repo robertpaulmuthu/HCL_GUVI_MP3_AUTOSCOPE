@@ -313,7 +313,8 @@ with st.sidebar:
         options=[
             "Home",
             "Price Prediction",
-            "Market Segmentation"
+            "Market Segmentation",
+            "Market Clustering"
         ],
 
         icons=[
