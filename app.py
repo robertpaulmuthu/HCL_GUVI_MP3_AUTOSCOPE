@@ -738,7 +738,7 @@ elif selected == "Market Segmentation":
             if cluster == 0:
 
                 st.subheader(
-                    "Cluster 0 – Budget / Older Vehicles"
+                    "Budget / Older Cars"
                 )
 
                 st.write(
@@ -749,7 +749,7 @@ elif selected == "Market Segmentation":
             elif cluster == 1:
 
                 st.subheader(
-                    "Cluster 1 – Newer / Higher-Value Vehicles"
+                    "Higher-Value Cars"
                 )
 
                 st.write(
