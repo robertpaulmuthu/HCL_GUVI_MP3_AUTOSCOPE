@@ -367,34 +367,15 @@ with st.sidebar:
 if selected == "Home":
 
     # Welcome Section
-    st.markdown("""
-    <div style="
-        background: linear-gradient(135deg, #102B4C, #15365B);
-        padding: 35px;
-        border-radius: 16px;
-        border: 1px solid #D4AF37;
-        margin-bottom: 25px;
-    ">
-        <h1 style="
-            color: #E5C76B;
-            font-size: 38px;
-            margin-bottom: 12px;
-        ">
-            Welcome to AutoScope
-        </h1>
-
-        <p style="
-            color: #FFFFFF;
-            font-size: 17px;
-            line-height: 1.7;
-            margin-bottom: 0;
-        ">
-            Explore the UK used car market through Machine Learning.
-            Predict vehicle resale prices and discover meaningful
-            vehicle segments using data-driven analytics.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+       st.markdown(
+        "<h1 style='color:#E5C76B;'>Welcome to AutoScope</h1>"
+        "<p style='color:white;font-size:17px;'>"
+        "Explore the UK used car market through Machine Learning. "
+        "Predict vehicle resale prices and discover meaningful "
+        "vehicle segments using data-driven analytics."
+        "</p>",
+        unsafe_allow_html=True
+    )
 
 
     # Market Overview
