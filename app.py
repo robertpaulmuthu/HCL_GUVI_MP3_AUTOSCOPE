@@ -1033,10 +1033,6 @@ elif selected == "Market Clustering":
     # CLUSTER PROFILE
     # ==================================================
 
-    # ==================================================
-    # CLUSTER PROFILE
-    # ==================================================
-
     # Get original row positions from visualization dataset
     sample_row_indices = clustering_visualization_df[
         "Sample_Index"
@@ -1057,6 +1053,18 @@ elif selected == "Market Clustering":
         Average_Year=("year", "mean"),
         Average_Mileage=("mileage", "mean")
     ).reset_index()
+
+    # Assign meaningful names for K-Means
+    if selected_algorithm == "K-Means":
+
+        cluster_names = {
+            0: "Value-Focused Segment",
+            1: "Premium & Modern Segment"
+        }
+
+        cluster_profile["Cluster"] = cluster_profile[
+            "Cluster"
+        ].map(cluster_names)
 
     st.subheader("Cluster Profile Analysis")
 
