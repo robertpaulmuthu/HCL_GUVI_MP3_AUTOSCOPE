@@ -640,23 +640,18 @@ elif selected == "Price Prediction":
 
             st.subheader("📊 Why This Price?")
 
-            st.write("SHAP Diagnostic")
 
-            st.write("Transformed Data Type:", type(transformed_data))
-            st.write("Transformed Data Dtype:", transformed_data.dtype)
+            # Convert sparse matrix into dense array for SHAP
+            dense_data = transformed_data.toarray()
 
-            st.write("Model Type:", type(model))
-
-            st.write(
-                "Transformed Data Shape:",
-                transformed_data.shape
-            )
-
+            # Create SHAP explainer
             explainer = shap.TreeExplainer(model)
 
+            # Calculate feature contributions
             shap_values = explainer.shap_values(
-                transformed_data
+                dense_data
             )
+
 
             feature_names = preprocessor.get_feature_names_out()
 
