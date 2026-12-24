@@ -1079,6 +1079,22 @@ elif selected == "Market Clustering":
             "Cluster"
         ].map(cluster_names)
 
+    elif clustering_algorithm == "DBSCAN":
+
+        cluster_names = {
+            -1: "Noise / Unclassified Vehicles",
+            0: "Premium & Modern Segment",
+            1: "Budget & High-Mileage Segment",
+            2: "Economy Vehicle Segment",
+            3: "Mid-Range Vehicle Segment",
+            4: "Balanced Value Segment",
+            5: "Distinctive Vehicle Segment"
+        }
+
+        cluster_profile["Cluster"] = cluster_profile[
+            "Cluster"
+        ].map(cluster_names)
+  
     st.subheader("Cluster Profile Analysis")
 
     st.dataframe(
