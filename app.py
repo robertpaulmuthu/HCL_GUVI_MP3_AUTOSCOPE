@@ -940,48 +940,36 @@ elif selected == "Market Clustering":
             ],
             key="market_visualization_method"
         )
-
+        
     # ==================================================
     # CURRENT CLUSTERING SELECTION DISPLAY
     # ==================================================
 
     st.markdown(
-        f"""
-        <div style="
-            background-color: #102B4C;
+        """
+        <style>
+        div[data-testid="stVerticalBlock"] div[data-testid="stVerticalBlockBorderWrapper"] {
             border: 2px solid #D4AF37;
             border-radius: 15px;
-            padding: 22px;
-            margin-top: 20px;
-            margin-bottom: 25px;
-            text-align: center;
-            width: 100%;
-        ">
-            <div style="
-                color: #D4AF37;
-                font-size: 14px;
-                font-weight: bold;
-                letter-spacing: 1.5px;
-                margin-bottom: 12px;
-            ">
-                CURRENT SELECTION
-            </div>
-
-            <div style="
-                color: white;
-                font-size: 23px;
-                font-weight: bold;
-            ">
-                {clustering_algorithm}
-                <span style="color: #D4AF37;"> | </span>
-                {visualization_method} Visualization
-            </div>
-        </div>
+        }
+        </style>
         """,
         unsafe_allow_html=True
     )
-    
-    # ==================================================
+
+    with st.container(border=True):
+
+        st.markdown(
+            "<h4 style='text-align:center; color:#D4AF37;'>CURRENT SELECTION</h4>",
+            unsafe_allow_html=True
+        )
+
+        st.markdown(
+            f"<h2 style='text-align:center; color:#102B4C;'>{clustering_algorithm} | {visualization_method} Visualization</h2>",
+            unsafe_allow_html=True
+        )
+   
+   # ==================================================
     # SELECT CLUSTER LABELS
     # ==================================================
 
