@@ -942,16 +942,44 @@ elif selected == "Market Clustering":
         )
 
 # ==================================================
-# CURRENT SELECTION DISPLAY
+# CURRENT CLUSTERING SELECTION DISPLAY
 # ==================================================
 
-with st.container(border=True):
+st.markdown(
+    f"""
+    <div style="
+        background-color: #102B4C;
+        border: 2px solid #D4AF37;
+        border-radius: 15px;
+        padding: 22px;
+        margin-top: 20px;
+        margin-bottom: 25px;
+        text-align: center;
+        width: 100%;
+    ">
+        <div style="
+            color: #D4AF37;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        ">
+            CURRENT SELECTION
+        </div>
 
-    st.caption("CURRENT CLUSTERING SELECTION")
-
-    st.subheader(
-        f"{clustering_algorithm} | {visualization_method} Visualization"
-    )
+        <div style="
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+        ">
+            {clustering_algorithm} 
+            <span style="color: #D4AF37;"> | </span>
+            {visualization_method} Visualization
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
     # ==================================================
     # SELECT CLUSTER LABELS
