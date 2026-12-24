@@ -51,16 +51,13 @@ def add_royal_theme():
             padding-bottom: 2rem;
         }}
 
-        /* SIDEBAR - TRANSPARENT / DARK ROYAL (NO WHITE BOX) */
+        /* SIDEBAR - SOLID DARK ROYAL NAVY */
         section[data-testid="stSidebar"] {{
-            background-color: rgba(8, 14, 27, 0.98) !important;
+            background-color: #080E1B !important;
             border-right: 1px solid rgba(212, 175, 55, 0.4);
         }}
-        section[data-testid="stSidebar"] > div,
-        section[data-testid="stSidebar"] [data-testid="stVerticalBlock"],
-        section[data-testid="stSidebar"] iframe {{
-            background: transparent !important;
-            background-color: transparent !important;
+        section[data-testid="stSidebar"] > div {{
+            background-color: #080E1B !important;
         }}
         .sidebar-title {{
             text-align: center;
@@ -75,7 +72,7 @@ def add_royal_theme():
             color: #A0AABF;
             font-size: 12px;
             letter-spacing: 1px;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }}
 
         /* HEADINGS */
@@ -115,13 +112,13 @@ def add_royal_theme():
         /* CURRENT SELECTION BOX (Distinct Royal Accent) */
         .selection-box {{
             background: linear-gradient(
-                135deg, rgba(212, 175, 55, 0.20), rgba(14, 42, 74, 0.95)
+                135deg, rgba(212, 175, 55, 0.22), rgba(14, 42, 74, 0.96)
             );
             border: 2px solid #F1C40F;
             border-radius: 15px;
             padding: 24px 28px;
             margin: 18px 0 22px 0;
-            box-shadow: 0 0 24px rgba(212, 175, 55, 0.25);
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.28);
             text-align: center;
         }}
         .selection-label {{
@@ -284,7 +281,7 @@ except Exception as e:
     st.stop()
 
 # ==================================================
-# 7. SIDEBAR NAVIGATION
+# 7. SIDEBAR NAVIGATION (DARK MATCH + VISIBLE ITEMS)
 # ==================================================
 with st.sidebar:
     st.markdown(
@@ -318,31 +315,33 @@ with st.sidebar:
         default_index=0,
         styles={
             "container": {
-                "padding": "8px",
-                "background-color": "transparent"
+                "padding": "6px !important",
+                "background-color": "#080E1B",   # Removes white background inside iframe
+                "border-radius": "10px"
             },
             "icon": {
-                "font-size": "20px",
+                "color": "#E5C76B",
+                "font-size": "18px",
                 "margin-right": "8px"
             },
             "nav-link": {
-                "font-size": "16px",
-                "font-weight": "650",
+                "font-size": "15px",
+                "font-weight": "600",
                 "text-align": "center",
-                "color": "#D5DCE8",
-                "margin": "10px 0px",
-                "padding": "15px 8px",
+                "color": "#E8EEF7",              # Bright readable text for unselected items
+                "background-color": "#12233F",   # Subtle navy pill so all items are clearly visible
+                "border": "1px solid rgba(212, 175, 55, 0.30)",
+                "margin": "8px 0px",
+                "padding": "14px 10px",
                 "border-radius": "10px",
-                "border": "1px solid rgba(212, 175, 55, 0.18)",
-                "background-color": "transparent",
-                "--hover-color": "rgba(212, 175, 55, 0.18)"
+                "--hover-color": "#1B355E"
             },
             "nav-link-selected": {
-                "background": "linear-gradient(90deg,#B8860B,#D4AF37)",
+                "background": "linear-gradient(90deg, #B8860B, #D4AF37)",
                 "color": "#0A0E17",
                 "font-weight": "800",
                 "border": "1px solid #F1C40F",
-                "box-shadow": "0 0 16px rgba(212,175,55,0.55)"
+                "box-shadow": "0 0 16px rgba(212, 175, 55, 0.55)"
             }
         }
     )
@@ -695,7 +694,6 @@ elif selected == "Market Clustering":
             key="market_visualization_method"
         )
 
-    # Highlighted selection box (distinct from background & cards)
     st.markdown(
         f"""
         <div class="selection-box">
