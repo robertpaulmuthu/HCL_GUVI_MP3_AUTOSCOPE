@@ -933,9 +933,39 @@ elif selected == "Market Clustering":
             ]
         )
 
-    st.info(
-        f"Selected Algorithm: {clustering_algorithm} | "
-        f"Visualization: {visualization_method}"
+    st.markdown(
+        f"""
+        <div style="
+            background: linear-gradient(135deg, #102B4C, #15365B);
+            border: 2px solid #D4AF37;
+            border-radius: 12px;
+            padding: 16px 22px;
+            margin: 15px 0 25px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.20);
+        ">
+            <div style="
+                color: #D4AF37;
+                font-size: 13px;
+                font-weight: 600;
+                letter-spacing: 1px;
+                margin-bottom: 8px;
+            ">
+                CURRENT CLUSTERING SELECTION
+            </div>
+
+            <div style="
+                color: #FFFFFF;
+                font-size: 18px;
+                font-weight: bold;
+            ">
+                {clustering_algorithm}
+                <span style="color: #D4AF37;"> | </span>
+                {visualization_method} Visualization
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
     # Select cluster labels based on algorithm
@@ -1054,8 +1084,7 @@ elif selected == "Market Clustering":
         Average_Mileage=("mileage", "mean")
     ).reset_index()
 
-    # Assign meaningful names for K-Means
-    # Assign meaningful cluster names
+        # Assign meaningful cluster names
 
     if clustering_algorithm == "K-Means":
 
@@ -1101,8 +1130,6 @@ elif selected == "Market Clustering":
         cluster_profile.round(2),
         use_container_width=True
     )
-
-
 
 
 # ==================================================
