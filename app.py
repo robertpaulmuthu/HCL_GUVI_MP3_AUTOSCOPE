@@ -366,6 +366,11 @@ with st.sidebar:
 if selected == "Home":
 
     st.markdown("""
+
+    st.markdown(
+    "<h2 style='color:#E5C76B;'>HTML Rendering Test</h2>",
+    unsafe_allow_html=True
+)
     <div class="royal-card">
 
         <h1>Welcome to AutoScope</h1>
