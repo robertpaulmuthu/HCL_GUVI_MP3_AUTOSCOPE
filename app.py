@@ -98,8 +98,7 @@ def add_royal_theme():
             color: #E0E5ED;
         }}
 
-        /* ROYAL CARDS */
-
+/* ROYAL CARDS (Equal Height Grid) */
         .royal-card {{
             background: linear-gradient(
                 135deg, #15365B, #102B4C
@@ -109,15 +108,22 @@ def add_royal_theme():
             padding: 22px;
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
             margin-bottom: 18px;
+            height: 190px;              /* 4 boxes-um ore height */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
         }}
-
+        .royal-card h3 {{
+            margin-top: 0;
+            margin-bottom: 10px;
+        }}
         .royal-card p {{
             color: #D5DCE8;
             font-size: 15px;
+            margin-bottom: 0;
         }}
 
-        /* METRIC CARDS */
-
+        /* METRIC CARDS (Exact Center Aligned) */
         div[data-testid="stMetric"] {{
             background: linear-gradient(
                 135deg, #15365B, #102B4C
@@ -125,21 +131,32 @@ def add_royal_theme():
             border: 1px solid #D4AF37;
             border-radius: 14px;
             padding: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
         }}
-
         div[data-testid="stMetricLabel"] {{
+            width: 100%;
+            display: flex;
             justify-content: center;
+            align-items: center;
             color: #E5C76B !important;
         }}
-
+        div[data-testid="stMetricLabel"] > div,
         div[data-testid="stMetricLabel"] p {{
+            width: 100%;
+            text-align: center !important;
             color: #E5C76B !important;
             font-weight: bold;
         }}
-
         div[data-testid="stMetricValue"] {{
+            width: 100%;
+            display: flex;
             justify-content: center;
+            align-items: center;
+            text-align: center !important;
             color: #FFFFFF !important;
             font-size: 32px !important;
             font-weight: 750 !important;
