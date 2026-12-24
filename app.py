@@ -596,6 +596,41 @@ elif selected == "Price Prediction":
                 "not a guaranteed selling price."
             )
 
+            # ==========================================
+            # CLUSTER IDENTIFICATION
+            # ==========================================
+
+            kmeans_model, clustering_preprocessor, pca_model = load_clustering_assets()
+
+            clustering_data = clustering_preprocessor.transform(input_data)
+
+            pca_data = pca_model.transform(clustering_data)
+
+            cluster_number = kmeans_model.predict(pca_data)[0]
+
+            cluster_names = {
+                0: "Value-Focused Segment",
+                1: "Premium & Modern Segment"
+            }
+
+            cluster_name = cluster_names.get(
+                cluster_number,
+                "Unknown Segment"
+            )
+
+            st.markdown("---")
+
+            st.subheader("🚘 Market Segment Identification")
+
+            st.metric(
+                "Identified Vehicle Segment",
+                cluster_name
+            )
+
+            st.write(
+                f"This vehicle belongs to Cluster {cluster_number}."
+            )
+
         except Exception as e:
 
             st.error(f"Prediction error: {e}")
