@@ -4,13 +4,16 @@ import pandas as pd
 import joblib
 import os
 
-# --------------------------------------------------
-# PAGE CONFIGURATION
-# --------------------------------------------------
+from streamlit_option_menu import option_menu
+
+
+# ==================================================
+# 1. PAGE CONFIGURATION
+# ==================================================
 
 st.set_page_config(
     page_title="AutoScope | UK Used Car Analytics",
-    page_icon="🚗",
+    page_icon="🚘",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -18,231 +21,208 @@ st.set_page_config(
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
-# --------------------------------------------------
-# CUSTOM CSS DESIGN
-# --------------------------------------------------
+# ==================================================
+# 2. ROYAL THEME
+# ==================================================
 
-st.markdown("""
-<style>
+def add_royal_theme():
 
-/* ---------- GLOBAL APP ---------- */
+    bg_img = (
+        "https://images.unsplash.com/"
+        "photo-1503376780353-7e6692767b70"
+        "?q=80&w=2070&auto=format&fit=crop"
+    )
 
-.stApp {
-    background: linear-gradient(135deg, #071525 0%, #0B1D32 55%, #102943 100%);
-    color: #EAF2FA;
-    font-family: 'Segoe UI', sans-serif;
-}
+    st.markdown(f"""
+    <style>
 
-/* Remove white top header bar */
+    /* MAIN BACKGROUND */
 
-[data-testid="stHeader"] {
-    background: transparent !important;
-}
+    .stApp {{
+        background-image:
+            linear-gradient(
+                rgba(7, 12, 23, 0.91),
+                rgba(7, 12, 23, 0.94)
+            ),
+            url("{bg_img}");
 
-[data-testid="stToolbar"] {
-    right: 1rem;
-}
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: #F5F5F5;
+    }}
 
-[data-testid="stAppViewContainer"] {
-    background: transparent;
-}
+    [data-testid="stHeader"] {{
+        background: transparent !important;
+    }}
 
-[data-testid="stMain"] {
-    background: transparent;
-}
+    [data-testid="stToolbar"] {{
+        right: 1rem;
+    }}
 
-/* Main content spacing */
+    .block-container {{
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }}
 
-.block-container {
-    padding-top: 2.5rem;
-    padding-bottom: 2rem;
-    max-width: 1250px;
-}
+    /* SIDEBAR */
 
-/* ---------- FONT STYLING ---------- */
+    section[data-testid="stSidebar"] {{
+        background-color: rgba(8, 14, 27, 0.98);
+        border-right: 1px solid rgba(212, 175, 55, 0.4);
+    }}
 
-h1 {
-    color: #FFFFFF !important;
-    font-size: 2.7rem !important;
-    font-weight: 750 !important;
-}
+    .sidebar-title {{
+        text-align: center;
+        color: #D4AF37;
+        font-size: 29px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 5px;
+    }}
 
-h2 {
-    color: #DCEBFA !important;
-    font-size: 1.9rem !important;
-    font-weight: 650 !important;
-}
+    .sidebar-subtitle {{
+        text-align: center;
+        color: #A0AABF;
+        font-size: 12px;
+        letter-spacing: 1px;
+        margin-bottom: 25px;
+    }}
 
-h3 {
-    color: #55B8FF !important;
-    font-size: 1.35rem !important;
-}
+    /* MAIN HEADINGS */
 
-p, li, label, .stMarkdown {
-    color: #D4E2F0;
-    font-size: 1rem;
-    line-height: 1.65;
-}
+    h1, h2, h3 {{
+        color: #D4AF37 !important;
+        font-weight: 700 !important;
+    }}
 
-/* ---------- SIDEBAR ---------- */
+    p, label, li {{
+        color: #E0E5ED;
+    }}
 
-[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #071321 0%, #0D2540 100%);
-    border-right: 1px solid #244565;
-}
+    /* ROYAL CARDS */
 
-[data-testid="stSidebar"] > div:first-child {
-    padding-top: 1.5rem;
-}
+    .royal-card {{
+        background: rgba(18, 25, 43, 0.88);
+        border: 1px solid rgba(212, 175, 55, 0.35);
+        border-radius: 15px;
+        padding: 22px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        margin-bottom: 18px;
+    }}
 
-/* Sidebar branding */
+    .royal-card p {{
+        color: #D5DCE8;
+        font-size: 15px;
+    }}
 
-.sidebar-brand {
-    text-align: center;
-    padding: 15px 5px 22px 5px;
-}
+    /* METRICS */
 
-.sidebar-brand h1 {
-    color: #36AFFF !important;
-    font-size: 2.15rem !important;
-    margin-bottom: 3px;
-    letter-spacing: 1px;
-}
+    [data-testid="stMetric"] {{
+        background: rgba(18, 25, 43, 0.90);
+        border: 1px solid rgba(212, 175, 55, 0.4);
+        border-radius: 13px;
+        padding: 20px;
+    }}
 
-.sidebar-brand p {
-    color: #9DBBD7 !important;
-    font-size: 0.85rem !important;
-    margin-top: 0;
-}
+    [data-testid="stMetricLabel"] {{
+        color: #C7CEDA !important;
+    }}
 
-/* Sidebar divider */
+    [data-testid="stMetricValue"] {{
+        color: #D4AF37 !important;
+        font-size: 30px !important;
+        font-weight: 750 !important;
+    }}
 
-.sidebar-divider {
-    border: none;
-    border-top: 1px solid #294967;
-    margin: 10px 0 25px 0;
-}
+    /* INPUTS */
 
-/* Navigation buttons */
+    .stSelectbox label,
+    .stNumberInput label {{
+        color: #F0DFA8 !important;
+        font-weight: 600;
+    }}
 
-[data-testid="stSidebar"] div.stButton {
-    width: 100%;
-}
+    /* BUTTONS */
 
-[data-testid="stSidebar"] div.stButton > button {
-    width: 100%;
-    min-height: 58px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+    div.stButton > button,
+    div.stFormSubmitButton > button {{
+        background: linear-gradient(
+            90deg, #B8860B, #D4AF37, #F1C40F
+        );
+        color: #0B101D !important;
+        font-weight: 800;
+        border: none;
+        border-radius: 9px;
+        min-height: 45px;
+        transition: all 0.3s ease;
+    }}
 
-    background: #142D48;
-    color: #EAF4FF !important;
+    div.stButton > button:hover,
+    div.stFormSubmitButton > button:hover {{
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        transform: scale(1.01);
+    }}
 
-    border: 1px solid #315475;
-    border-radius: 12px;
+    /* DIVIDER */
 
-    font-size: 1.12rem !important;
-    font-weight: 650 !important;
+    hr {{
+        border-color: rgba(212, 175, 55, 0.35);
+    }}
 
-    margin: 10px 0;
-    padding: 12px 8px;
+    .footer {{
+        text-align: center;
+        color: #A0AABF;
+        font-size: 13px;
+        padding: 25px 0 10px 0;
+    }}
 
-    transition: all 0.25s ease;
-}
-
-/* Button hover */
-
-[data-testid="stSidebar"] div.stButton > button:hover {
-    background: #0878C9;
-    border-color: #43B7FF;
-    color: #FFFFFF !important;
-    transform: translateY(-2px);
-}
-
-/* Button focus */
-
-[data-testid="stSidebar"] div.stButton > button:focus {
-    box-shadow: 0 0 0 2px #36AFFF;
-    border-color: #36AFFF;
-}
-
-/* ---------- METRIC CARDS ---------- */
-
-[data-testid="stMetric"] {
-    background: linear-gradient(145deg, #142D48, #1A3A5B);
-    border: 1px solid #315779;
-    border-radius: 15px;
-    padding: 22px 20px;
-}
-
-[data-testid="stMetricLabel"] {
-    color: #AFCBE5 !important;
-    font-size: 1rem !important;
-}
-
-[data-testid="stMetricValue"] {
-    color: #4AB8FF !important;
-    font-size: 2rem !important;
-    font-weight: 750 !important;
-}
-
-/* ---------- INPUTS ---------- */
-
-.stTextInput input,
-.stNumberInput input,
-.stSelectbox div[data-baseweb="select"] {
-    background-color: #142D48 !important;
-    color: #FFFFFF !important;
-    border-radius: 8px;
-}
-
-.stSelectbox label,
-.stNumberInput label {
-    color: #DCEBFA !important;
-    font-weight: 600;
-}
-
-/* ---------- ALERTS ---------- */
-
-.stAlert {
-    border-radius: 12px;
-}
-
-/* ---------- HORIZONTAL DIVIDER ---------- */
-
-hr {
-    border-color: #31506D !important;
-}
-
-/* ---------- FOOTER ---------- */
-
-.footer {
-    text-align: center;
-    color: #8DAAC5;
-    font-size: 0.85rem;
-    padding: 25px 0 10px 0;
-}
-
-</style>
-""", unsafe_allow_html=True)
+    </style>
+    """, unsafe_allow_html=True)
 
 
-# --------------------------------------------------
-# MODEL LOADING
-# --------------------------------------------------
+add_royal_theme()
+
+
+# ==================================================
+# 3. LOAD DATA
+# ==================================================
+
+@st.cache_data
+def load_data():
+
+    file_path = os.path.join(
+        BASE_DIR,
+        "autoscope_kmeans_clustered.csv"
+    )
+
+    return pd.read_csv(file_path)
+
+
+# ==================================================
+# 4. LOAD REGRESSION MODEL
+# ==================================================
 
 @st.cache_resource
-def load_models():
+def load_regression_assets():
 
-    rf_model = joblib.load(
+    model = joblib.load(
         os.path.join(BASE_DIR, "random_forest_model.pkl")
     )
 
     preprocessor = joblib.load(
         os.path.join(BASE_DIR, "preprocessor.pkl")
     )
+
+    return model, preprocessor
+
+
+# ==================================================
+# 5. LOAD CLUSTERING MODELS
+# ==================================================
+
+@st.cache_resource
+def load_clustering_assets():
 
     kmeans_model = joblib.load(
         os.path.join(BASE_DIR, "kmeans_model.pkl")
@@ -257,197 +237,542 @@ def load_models():
     )
 
     return (
-        rf_model,
-        preprocessor,
         kmeans_model,
         clustering_preprocessor,
         pca_model
     )
 
 
-# --------------------------------------------------
-# DATA LOADING
-# --------------------------------------------------
+# ==================================================
+# 6. LOAD DATASET
+# ==================================================
 
-@st.cache_data
-def load_data():
+try:
+    data = load_data()
 
-    return pd.read_csv(
-        os.path.join(BASE_DIR, "autoscope_kmeans_clustered.csv")
-    )
-
-
-# --------------------------------------------------
-# SIDEBAR BRANDING
-# --------------------------------------------------
-
-st.sidebar.markdown("""
-<div class="sidebar-brand">
-    <h1>AutoScope</h1>
-    <p>UK USED CAR MARKET ANALYTICS</p>
-</div>
-
-<hr class="sidebar-divider">
-""", unsafe_allow_html=True)
+except Exception as e:
+    st.error(f"Dataset loading error: {e}")
+    st.stop()
 
 
-# --------------------------------------------------
-# SIDEBAR NAVIGATION
-# --------------------------------------------------
+# ==================================================
+# 7. SIDEBAR NAVIGATION
+# ==================================================
 
-if "page" not in st.session_state:
-    st.session_state.page = "Home"
-
-if st.sidebar.button("HOME", key="nav_home"):
-    st.session_state.page = "Home"
-
-if st.sidebar.button("PRICE PREDICTION", key="nav_price"):
-    st.session_state.page = "Price Prediction"
-
-if st.sidebar.button("MARKET SEGMENTATION", key="nav_market"):
-    st.session_state.page = "Market Segmentation"
-
-page = st.session_state.page
-
-
-# --------------------------------------------------
-# MAIN HEADER
-# --------------------------------------------------
-
-st.title("🚗 AutoScope")
-
-st.markdown(
-    "<p style='color:#8FCFFF; font-size:1.15rem; "
-    "font-weight:500;'>Mapping the UK Used Car Market "
-    "using Machine Learning</p>",
-    unsafe_allow_html=True
-)
-
-st.divider()
-
-
-# --------------------------------------------------
-# HOME PAGE
-# --------------------------------------------------
-
-if page == "Home":
-
-    st.header("Welcome to AutoScope")
+with st.sidebar:
 
     st.markdown(
-        "Discover insights into the UK used car market "
-        "through Machine Learning and Data Analytics."
+        "<div style='text-align:center;font-size:48px;'>🚘</div>",
+        unsafe_allow_html=True
     )
 
-    try:
+    st.markdown(
+        "<div class='sidebar-title'>AUTOSCOPE</div>",
+        unsafe_allow_html=True
+    )
 
-        data = load_data()
+    st.markdown(
+        "<div class='sidebar-subtitle'>"
+        "UK USED CAR MARKET ANALYTICS"
+        "</div>",
+        unsafe_allow_html=True
+    )
 
-        col1, col2, col3 = st.columns(3)
+    selected = option_menu(
+        menu_title=None,
 
-        with col1:
-            st.metric(
-                label="TOTAL CARS",
-                value=f"{len(data):,}"
-            )
+        options=[
+            "Home",
+            "Price Prediction",
+            "Market Segmentation"
+        ],
 
-        with col2:
-            st.metric(
-                label="CAR BRANDS",
-                value=f"{data['brand'].nunique():,}"
-            )
+        icons=[
+            "house-fill",
+            "currency-pound",
+            "diagram-3-fill"
+        ],
 
-        with col3:
-            st.metric(
-                label="CAR MODELS",
-                value=f"{data['model'].nunique():,}"
-            )
+        default_index=0,
 
-        st.divider()
+        styles={
 
-        st.header("Project Overview")
+            "container": {
+                "padding": "8px",
+                "background-color": "transparent"
+            },
+
+            "icon": {
+                "font-size": "20px",
+                "margin-right": "8px"
+            },
+
+            "nav-link": {
+                "font-size": "16px",
+                "font-weight": "650",
+                "text-align": "center",
+                "color": "#C0C6D4",
+                "margin": "10px 0px",
+                "padding": "15px 8px",
+                "border-radius": "10px",
+                "border": "1px solid rgba(255,255,255,0.10)",
+                "background-color": "rgba(255,255,255,0.04)",
+                "--hover-color": "rgba(212,175,55,0.20)"
+            },
+
+            "nav-link-selected": {
+                "background": "linear-gradient(90deg,#B8860B,#D4AF37)",
+                "color": "#0A0E17",
+                "font-weight": "800",
+                "border": "1px solid #F1C40F",
+                "box-shadow": "0 0 15px rgba(212,175,55,0.45)"
+            }
+        }
+    )
+
+
+# ==================================================
+# 8. HOME PAGE
+# ==================================================
+
+if selected == "Home":
+
+    st.markdown("""
+    <div class="royal-card">
+
+        <h1>Welcome to AutoScope</h1>
+
+        <p style="font-size:17px;">
+        Explore the UK used car market through Machine Learning.
+        Predict vehicle resale prices and discover meaningful
+        vehicle segments using data-driven analytics.
+        </p>
+
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.subheader("UK Used Car Market Overview")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric(
+            "TOTAL CARS",
+            f"{len(data):,}"
+        )
+
+    with col2:
+        st.metric(
+            "CAR BRANDS",
+            f"{data['brand'].nunique():,}"
+        )
+
+    with col3:
+        st.metric(
+            "CAR MODELS",
+            f"{data['model'].nunique():,}"
+        )
+
+    st.divider()
+
+    st.subheader("Explore AutoScope")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        st.markdown("""
+        <div class="royal-card">
+            <h3>💷 Price Prediction</h3>
+            <p>
+            Estimate the market price of a used car
+            using our trained Random Forest Regression model.
+            </p>
+        </div>
+
+        <div class="royal-card">
+            <h3>📊 Market Segmentation</h3>
+            <p>
+            Discover vehicle groups identified using
+            K-Means clustering.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+
+        st.markdown("""
+        <div class="royal-card">
+            <h3>🔍 Dimensionality Reduction</h3>
+            <p>
+            Explore high-dimensional automotive data
+            using PCA and t-SNE.
+            </p>
+        </div>
+
+        <div class="royal-card">
+            <h3>📈 Business Insights</h3>
+            <p>
+            Understand how vehicle age, mileage,
+            engine size and other factors relate to the market.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+
+# ==================================================
+# 9. PRICE PREDICTION PAGE
+# ==================================================
+
+elif selected == "Price Prediction":
+
+    st.title("💷 Used Car Price Prediction")
+
+    st.write(
+        "Enter the vehicle specifications to estimate "
+        "its UK market price in GBP."
+    )
+
+    # Get actual dataset options
+
+    brands = sorted(data["brand"].dropna().unique().tolist())
+
+    with st.form("price_prediction_form"):
+
+        st.subheader("Vehicle Information")
 
         col1, col2 = st.columns(2)
 
         with col1:
 
-            st.markdown("### 💷 Price Prediction")
-
-            st.write(
-                "Estimate used car market prices using "
-                "a trained Random Forest Regression model."
+            brand = st.selectbox(
+                "Car Brand",
+                brands
             )
 
-            st.markdown("### 📊 Market Segmentation")
+            brand_models = sorted(
+                data.loc[
+                    data["brand"] == brand,
+                    "model"
+                ].dropna().unique().tolist()
+            )
 
-            st.write(
-                "Identify different used car market segments "
-                "using K-Means clustering."
+            model_name = st.selectbox(
+                "Car Model",
+                brand_models
+            )
+
+            year = st.number_input(
+                "Manufacturing Year",
+                min_value=int(data["year"].min()),
+                max_value=int(data["year"].max()),
+                value=int(data["year"].median()),
+                step=1
+            )
+
+            mileage = st.number_input(
+                "Mileage (Miles)",
+                min_value=0,
+                max_value=int(data["mileage"].max()),
+                value=int(data["mileage"].median()),
+                step=1000
+            )
+
+            tax = st.number_input(
+                "Annual Road Tax (£)",
+                min_value=0,
+                max_value=int(data["tax"].max()),
+                value=int(data["tax"].median()),
+                step=5
             )
 
         with col2:
 
-            st.markdown("### 🔍 Dimensionality Reduction")
-
-            st.write(
-                "Explore complex automotive data using "
-                "PCA and t-SNE techniques."
+            transmission_options = sorted(
+                data["transmission"].dropna().unique().tolist()
             )
 
-            st.markdown("### 📈 Business Insights")
-
-            st.write(
-                "Understand vehicle characteristics and "
-                "discover meaningful market patterns."
+            transmission = st.selectbox(
+                "Transmission",
+                transmission_options
             )
 
-    except Exception as e:
+            fuel_options = sorted(
+                data["fuelType"].dropna().unique().tolist()
+            )
 
-        st.error(f"Dataset loading error: {e}")
+            fuel_type = st.selectbox(
+                "Fuel Type",
+                fuel_options
+            )
+
+            mpg = st.number_input(
+                "Fuel Economy (MPG)",
+                min_value=1.0,
+                max_value=float(data["mpg"].max()),
+                value=float(data["mpg"].median()),
+                step=1.0
+            )
+
+            engine_size = st.number_input(
+                "Engine Size (Litres)",
+                min_value=0.1,
+                max_value=float(data["engineSize"].max()),
+                value=float(data["engineSize"].median()),
+                step=0.1
+            )
+
+        predict_button = st.form_submit_button(
+            "Predict Market Price"
+        )
+
+    if predict_button:
+
+        try:
+
+            input_data = pd.DataFrame([{
+                "year": year,
+                "mileage": mileage,
+                "tax": tax,
+                "mpg": mpg,
+                "engineSize": engine_size,
+                "brand": brand,
+                "model": model_name,
+                "transmission": transmission,
+                "fuelType": fuel_type
+            }])
+
+            model, preprocessor = load_regression_assets()
+
+            transformed_data = preprocessor.transform(input_data)
+
+            prediction = model.predict(transformed_data)[0]
+
+            st.success("Price prediction completed successfully!")
+
+            st.metric(
+                "Estimated Market Price",
+                f"£{prediction:,.2f}"
+            )
+
+            st.caption(
+                "This is a machine learning estimate, "
+                "not a guaranteed selling price."
+            )
+
+        except Exception as e:
+
+            st.error(f"Prediction error: {e}")
 
 
-# --------------------------------------------------
-# PRICE PREDICTION PAGE
-# --------------------------------------------------
+# ==================================================
+# 10. MARKET SEGMENTATION PAGE
+# ==================================================
 
-elif page == "Price Prediction":
+elif selected == "Market Segmentation":
 
-    st.header("Car Price Prediction")
+    st.title("📊 UK Used Car Market Segmentation")
 
-    st.info(
-        "Enter vehicle details to estimate its UK market price."
+    st.write(
+        "Discover which market segment a vehicle belongs to "
+        "using our trained K-Means clustering model."
     )
 
-    st.warning(
-        "Price prediction interface is being prepared."
-    )
+    st.subheader("Enter Vehicle Specifications")
+
+    brands = sorted(data["brand"].dropna().unique().tolist())
+
+    with st.form("clustering_form"):
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+
+            brand = st.selectbox(
+                "Car Brand",
+                brands,
+                key="cluster_brand"
+            )
+
+            brand_models = sorted(
+                data.loc[
+                    data["brand"] == brand,
+                    "model"
+                ].dropna().unique().tolist()
+            )
+
+            model_name = st.selectbox(
+                "Car Model",
+                brand_models,
+                key="cluster_model"
+            )
+
+            year = st.number_input(
+                "Manufacturing Year",
+                min_value=int(data["year"].min()),
+                max_value=int(data["year"].max()),
+                value=int(data["year"].median()),
+                key="cluster_year"
+            )
+
+            mileage = st.number_input(
+                "Mileage (Miles)",
+                min_value=0,
+                max_value=int(data["mileage"].max()),
+                value=int(data["mileage"].median()),
+                step=1000,
+                key="cluster_mileage"
+            )
+
+            tax = st.number_input(
+                "Annual Road Tax (£)",
+                min_value=0,
+                max_value=int(data["tax"].max()),
+                value=int(data["tax"].median()),
+                key="cluster_tax"
+            )
+
+        with col2:
+
+            transmission = st.selectbox(
+                "Transmission",
+                sorted(data["transmission"].dropna().unique()),
+                key="cluster_transmission"
+            )
+
+            fuel_type = st.selectbox(
+                "Fuel Type",
+                sorted(data["fuelType"].dropna().unique()),
+                key="cluster_fuel"
+            )
+
+            mpg = st.number_input(
+                "Fuel Economy (MPG)",
+                min_value=1.0,
+                max_value=float(data["mpg"].max()),
+                value=float(data["mpg"].median()),
+                key="cluster_mpg"
+            )
+
+            engine_size = st.number_input(
+                "Engine Size (Litres)",
+                min_value=0.1,
+                max_value=float(data["engineSize"].max()),
+                value=float(data["engineSize"].median()),
+                key="cluster_engine"
+            )
+
+        cluster_button = st.form_submit_button(
+            "Identify Market Segment"
+        )
+
+    if cluster_button:
+
+        try:
+
+            input_data = pd.DataFrame([{
+                "year": year,
+                "mileage": mileage,
+                "tax": tax,
+                "mpg": mpg,
+                "engineSize": engine_size,
+                "brand": brand,
+                "model": model_name,
+                "transmission": transmission,
+                "fuelType": fuel_type
+            }])
+
+            (
+                kmeans_model,
+                clustering_preprocessor,
+                pca_model
+            ) = load_clustering_assets()
+
+            transformed_data = clustering_preprocessor.transform(
+                input_data
+            )
+
+            pca_data = pca_model.transform(transformed_data)
+
+            cluster = int(
+                kmeans_model.predict(pca_data)[0]
+            )
+
+            st.success("Vehicle segmentation completed!")
+
+            if cluster == 0:
+
+                st.subheader("Cluster 0 – Budget / Older Vehicles")
+
+                st.write(
+                    "This segment generally contains older vehicles "
+                    "with higher mileage and lower market prices."
+                )
+
+            elif cluster == 1:
+
+                st.subheader("Cluster 1 – Newer / Higher-Value Vehicles")
+
+                st.write(
+                    "This segment generally contains newer vehicles "
+                    "with lower mileage and higher market prices."
+                )
+
+            # Actual cluster statistics from dataset
+
+            cluster_data = data[
+                data["KMeans_Cluster"] == cluster
+            ]
+
+            if not cluster_data.empty:
+
+                st.subheader("Cluster Market Profile")
+
+                c1, c2, c3 = st.columns(3)
+
+                with c1:
+                    st.metric(
+                        "Vehicles in Segment",
+                        f"{len(cluster_data):,}"
+                    )
+
+                with c2:
+                    st.metric(
+                        "Average Market Price",
+                        f"£{cluster_data['price'].mean():,.0f}"
+                    )
+
+                with c3:
+                    st.metric(
+                        "Average Mileage",
+                        f"{cluster_data['mileage'].mean():,.0f} miles"
+                    )
+
+                st.write("**Popular Brands in this Segment**")
+
+                st.dataframe(
+                    cluster_data["brand"]
+                    .value_counts()
+                    .head(5)
+                    .rename_axis("Brand")
+                    .reset_index(name="Vehicles"),
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+        except Exception as e:
+
+            st.error(f"Segmentation error: {e}")
 
 
-# --------------------------------------------------
-# MARKET SEGMENTATION PAGE
-# --------------------------------------------------
-
-elif page == "Market Segmentation":
-
-    st.header("Car Market Segmentation")
-
-    st.info(
-        "Explore vehicle segments identified using K-Means clustering."
-    )
-
-    st.warning(
-        "Market segmentation interface is being prepared."
-    )
-
-
-# --------------------------------------------------
-# FOOTER
-# --------------------------------------------------
+# ==================================================
+# 11. FOOTER
+# ==================================================
 
 st.markdown("""
 <div class="footer">
     AutoScope | UK Used Car Market Analytics
     <br>
-    Powered by Machine Learning
+    Machine Learning • Regression • Clustering • PCA • t-SNE
 </div>
 """, unsafe_allow_html=True)
