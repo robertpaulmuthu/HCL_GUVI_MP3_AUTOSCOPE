@@ -807,6 +807,11 @@ elif selected == "Market Segmentation":
                     .sort_index()
                 )
 
+                cluster_counts.index = cluster_counts.index.map({
+                    0: "Budget / Older Cars",
+                    1: "Higher-Value Cars"
+                })
+
                 st.bar_chart(cluster_counts)
 
                 st.write("Cluster-wise Vehicle Count:")
