@@ -1028,6 +1028,46 @@ elif selected == "Market Clustering":
         color="#D4AF37"
     )
     
+
+    # ==================================================
+    # CLUSTER PROFILE
+    # ==================================================
+
+    st.subheader("Cluster Profile Analysis")
+
+    profile_df = df.copy()
+
+    profile_df["Cluster"] = clustering_visualization_df[
+        cluster_column
+    ].values
+
+    cluster_profile = profile_df.groupby("Cluster").agg(
+        Total_Cars=("price", "count"),
+        Average_Price=("price", "mean"),
+        Average_Year=("year", "mean"),
+        Average_Mileage=("mileage", "mean")
+    ).reset_index()
+
+    cluster_profile["Average_Price"] = (
+        cluster_profile["Average_Price"].round(2)
+    )
+
+    cluster_profile["Average_Year"] = (
+        cluster_profile["Average_Year"].round(0)
+    )
+
+    cluster_profile["Average_Mileage"] = (
+        cluster_profile["Average_Mileage"].round(0)
+    )
+
+    st.dataframe(
+        cluster_profile,
+        use_container_width=True,
+        hide_index=True
+    )
+
+
+
     # Display cluster statistics
 
     col1, col2 = st.columns(2)
