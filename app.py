@@ -879,9 +879,52 @@ elif selected == "Market Segmentation":
 
             st.error(f"Segmentation error: {e}")
 
+# ==================================================
+# 11. MARKET CLUSTERING PAGE
+# ==================================================
+
+elif selected == "Market Clustering":
+
+    st.title("UK Used Car Market Clustering")
+
+    st.write(
+        "Explore different clustering algorithms and "
+        "dimensionality reduction techniques."
+    )
+
+    st.subheader("Clustering Configuration")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        clustering_algorithm = st.selectbox(
+            "Select Clustering Algorithm",
+            [
+                "K-Means",
+                "Agglomerative Clustering",
+                "DBSCAN"
+            ]
+        )
+
+    with col2:
+
+        visualization_method = st.selectbox(
+            "Select Visualization Method",
+            [
+                "PCA",
+                "t-SNE"
+            ]
+        )
+
+    st.info(
+        f"Selected Algorithm: {clustering_algorithm} | "
+        f"Visualization: {visualization_method}"
+    )
+
 
 # ==================================================
-# 11. FOOTER
+# 12. FOOTER
 # ==================================================
 
 st.markdown("""
