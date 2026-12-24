@@ -1002,16 +1002,46 @@ elif selected == "Market Clustering":
 
     cluster_counts.columns = ["Cluster", "Number of Cars"]
 
-    st.bar_chart(
+
+    # Display cluster distribution with different colors
+
+    cluster_colors = {
+        "-1": "#808080",
+        "0": "#1E88E5",
+        "1": "#D4AF37",
+        "2": "#26A69A",
+        "3": "#AB47BC",
+        "4": "#FF7043",
+        "5": "#5C6BC0"
+    }
+
+    cluster_counts["Color"] = cluster_counts["Cluster"].map(
+        cluster_colors
+    )
+
+    import plotly.express as px
+
+    fig = px.bar(
         cluster_counts,
         x="Cluster",
         y="Number of Cars",
-        color="#D4AF37"
+        color="Cluster",
+        color_discrete_map=cluster_colors,
+        text="Number of Cars",
+        title="DBSCAN Cluster Distribution"
     )
 
-    # Display cluster statistics
+    fig.update_layout(
+        template="plotly_dark",
+        showlegend=True,
+        xaxis_title="Cluster",
+        yaxis_title="Number of Cars"
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
 
 
+    
     # Display cluster statistics
 
     col1, col2 = st.columns(2)
