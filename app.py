@@ -1055,53 +1055,36 @@ elif selected == "Market Clustering":
         .reset_index()
     )
 
-    cluster_counts.columns = ["Cluster", "Number of Cars"]
+    cluster_counts.columns = [
+        "Cluster",
+        "Number of Cars"
+    ]
 
-
-    # Display cluster distribution with different colors
-
-    cluster_colors = {
-        "-1": "#808080",
-        "0": "#1E88E5",
-        "1": "#D4AF37",
-        "2": "#26A69A",
-        "3": "#AB47BC",
-        "4": "#FF7043",
-        "5": "#5C6BC0"
-    }
-
-    cluster_counts["Color"] = cluster_counts["Cluster"].map(
-        cluster_colors
+    cluster_chart_data = cluster_counts.set_index(
+        "Cluster"
     )
-
-    # Display cluster distribution
-
-    cluster_chart_data = cluster_counts.set_index("Cluster")
 
     st.bar_chart(
         cluster_chart_data["Number of Cars"],
         color="#D4AF37"
     )
-    
 
     # ==================================================
     # CLUSTER PROFILE
     # ==================================================
 
-    # Get original row positions from visualization dataset
     sample_row_indices = clustering_visualization_df[
         "Sample_Index"
     ].astype(int).values
 
-    # Match cluster labels with original car records
-    profile_df = df.iloc[sample_row_indices].copy()
+    profile_df = df.iloc[
+        sample_row_indices
+    ].copy()
 
-    # Add selected algorithm's cluster labels
     profile_df["Cluster"] = clustering_visualization_df[
         cluster_column
     ].values
 
-    # Generate cluster profile
     cluster_profile = profile_df.groupby("Cluster").agg(
         Total_Cars=("price", "count"),
         Average_Price=("price", "mean"),
@@ -1109,7 +1092,9 @@ elif selected == "Market Clustering":
         Average_Mileage=("mileage", "mean")
     ).reset_index()
 
-        # Assign meaningful cluster names
+    # ==================================================
+    # ASSIGN MEANINGFUL CLUSTER NAMES
+    # ==================================================
 
     if clustering_algorithm == "K-Means":
 
@@ -1118,10 +1103,6 @@ elif selected == "Market Clustering":
             1: "Premium & Modern Segment"
         }
 
-        cluster_profile["Cluster"] = cluster_profile[
-            "Cluster"
-        ].map(cluster_names)
-
     elif clustering_algorithm == "Agglomerative Clustering":
 
         cluster_names = {
@@ -1129,11 +1110,7 @@ elif selected == "Market Clustering":
             1: "Value-Focused Segment"
         }
 
-        cluster_profile["Cluster"] = cluster_profile[
-            "Cluster"
-        ].map(cluster_names)
-
-    elif clustering_algorithm == "DBSCAN":
+    else:
 
         cluster_names = {
             -1: "Noise / Unclassified Vehicles",
@@ -1145,17 +1122,20 @@ elif selected == "Market Clustering":
             5: "Distinctive Vehicle Segment"
         }
 
-        cluster_profile["Cluster"] = cluster_profile[
-            "Cluster"
-        ].map(cluster_names)
-  
+    cluster_profile["Cluster"] = cluster_profile[
+        "Cluster"
+    ].map(cluster_names)
+
+    # ==================================================
+    # DISPLAY CLUSTER PROFILE
+    # ==================================================
+
     st.subheader("Cluster Profile Analysis")
 
     st.dataframe(
         cluster_profile.round(2),
         use_container_width=True
     )
-
 
 # ==================================================
 # 12. FOOTER
