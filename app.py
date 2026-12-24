@@ -226,6 +226,22 @@ def load_data():
     return pd.read_csv(file_path)
 
 
+@st.cache_data
+def load_clustering_visualization_data():
+
+    file_path = os.path.join(
+        BASE_DIR,
+        "autoscope_clustering_visualization.csv"
+    )
+
+    return pd.read_csv(file_path)
+
+
+df = load_data()
+
+clustering_visualization_df = load_clustering_visualization_data()
+
+
 # ==================================================
 # 4. LOAD REGRESSION MODEL
 # ==================================================
@@ -920,6 +936,54 @@ elif selected == "Market Clustering":
     st.info(
         f"Selected Algorithm: {clustering_algorithm} | "
         f"Visualization: {visualization_method}"
+    )
+
+    # Select cluster labels based on algorithm
+
+    if clustering_algorithm == "K-Means":
+        cluster_column = "KMeans_Cluster"
+
+    elif clustering_algorithm == "Agglomerative Clustering":
+        cluster_column = "Agglomerative_Cluster"
+
+    else:
+        cluster_column = "DBSCAN_Cluster"
+
+
+    # Select visualization coordinates
+
+    if visualization_method == "PCA":
+
+        x_column = "PCA_1"
+        y_column = "PCA_2"
+
+    else:
+
+        x_column = "TSNE_1"
+        y_column = "TSNE_2"
+
+
+    # Prepare visualization data
+
+    plot_df = clustering_visualization_df[
+        [x_column, y_column, cluster_column]
+    ].copy()
+
+    plot_df["Cluster"] = plot_df[cluster_column].astype(str)
+
+
+    # Display scatter plot
+
+    st.subheader(
+        f"{clustering_algorithm} - {visualization_method} Visualization"
+    )
+
+    st.scatter_chart(
+        plot_df,
+        x=x_column,
+        y=y_column,
+        color="Cluster",
+        size=20
     )
 
 
