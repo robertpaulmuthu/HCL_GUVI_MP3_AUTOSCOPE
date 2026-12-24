@@ -366,129 +366,74 @@ with st.sidebar:
 
 if selected == "Home":
 
-    # Welcome Section
-       st.markdown(
-        "<h1 style='color:#E5C76B;'>Welcome to AutoScope</h1>"
-        "<p style='color:white;font-size:17px;'>"
+    st.markdown(
+        "<div style='background:linear-gradient(135deg,#102B4C,#15365B);"
+        "padding:35px;border-radius:16px;border:1px solid #D4AF37;"
+        "margin-bottom:25px;'>"
+        "<h1 style='color:#E5C76B;font-size:38px;'>"
+        "Welcome to AutoScope</h1>"
+        "<p style='color:#FFFFFF;font-size:17px;line-height:1.7;'>"
         "Explore the UK used car market through Machine Learning. "
         "Predict vehicle resale prices and discover meaningful "
         "vehicle segments using data-driven analytics."
-        "</p>",
+        "</p></div>",
         unsafe_allow_html=True
     )
 
-
-    # Market Overview
-    st.markdown("""
-    <h2 style="color:#E5C76B;">
-        UK Used Car Market Overview
-    </h2>
-    """, unsafe_allow_html=True)
+    st.subheader("UK Used Car Market Overview")
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.metric(
-            label="TOTAL CARS",
-            value=f"{len(data):,}"
-        )
+        st.metric("TOTAL CARS", f"{len(data):,}")
 
     with col2:
-        st.metric(
-            label="CAR BRANDS",
-            value=f"{data['brand'].nunique():,}"
-        )
+        st.metric("CAR BRANDS", f"{data['brand'].nunique():,}")
 
     with col3:
-        st.metric(
-            label="CAR MODELS",
-            value=f"{data['model'].nunique():,}"
-        )
-
+        st.metric("CAR MODELS", f"{data['model'].nunique():,}")
 
     st.divider()
 
-
-    # Explore AutoScope
-    st.markdown("""
-    <h2 style="color:#E5C76B;">
-        Explore AutoScope
-    </h2>
-    """, unsafe_allow_html=True)
+    st.subheader("Explore AutoScope")
 
     col1, col2 = st.columns(2)
 
     with col1:
-
-        st.markdown("""
-        <div style="
-            background:#15365B;
-            padding:25px;
-            border-radius:14px;
-            border:1px solid #D4AF37;
-            margin-bottom:18px;
-        ">
-            <h3 style="color:#E5C76B;">
-                💷 Price Prediction
-            </h3>
-            <p style="color:white;line-height:1.6;">
-                Estimate the resale price of a used car
-                using our trained Random Forest Regression model.
-            </p>
-        </div>
-
-        <div style="
-            background:#15365B;
-            padding:25px;
-            border-radius:14px;
-            border:1px solid #D4AF37;
-        ">
-            <h3 style="color:#E5C76B;">
-                📊 Market Segmentation
-            </h3>
-            <p style="color:white;line-height:1.6;">
-                Discover meaningful vehicle groups
-                identified using K-Means clustering.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
+        st.markdown(
+            "<div style='background:#15365B;padding:25px;"
+            "border-radius:14px;border:1px solid #D4AF37;"
+            "margin-bottom:18px;'>"
+            "<h3 style='color:#E5C76B;'>💷 Price Prediction</h3>"
+            "<p style='color:white;'>Estimate used car resale prices "
+            "using our trained Random Forest Regression model.</p>"
+            "</div>"
+            "<div style='background:#15365B;padding:25px;"
+            "border-radius:14px;border:1px solid #D4AF37;'>"
+            "<h3 style='color:#E5C76B;'>📊 Market Segmentation</h3>"
+            "<p style='color:white;'>Discover vehicle groups "
+            "identified using K-Means clustering.</p>"
+            "</div>",
+            unsafe_allow_html=True
+        )
 
     with col2:
-
-        st.markdown("""
-        <div style="
-            background:#15365B;
-            padding:25px;
-            border-radius:14px;
-            border:1px solid #D4AF37;
-            margin-bottom:18px;
-        ">
-            <h3 style="color:#E5C76B;">
-                🔍 Dimensionality Reduction
-            </h3>
-            <p style="color:white;line-height:1.6;">
-                Explore high-dimensional automotive data
-                using PCA and t-SNE techniques.
-            </p>
-        </div>
-
-        <div style="
-            background:#15365B;
-            padding:25px;
-            border-radius:14px;
-            border:1px solid #D4AF37;
-        ">
-            <h3 style="color:#E5C76B;">
-                📈 Business Insights
-            </h3>
-            <p style="color:white;line-height:1.6;">
-                Understand how vehicle age, mileage,
-                engine size and other factors influence
-                the used car market.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            "<div style='background:#15365B;padding:25px;"
+            "border-radius:14px;border:1px solid #D4AF37;"
+            "margin-bottom:18px;'>"
+            "<h3 style='color:#E5C76B;'>🔍 Dimensionality Reduction</h3>"
+            "<p style='color:white;'>Explore automotive data using "
+            "PCA and t-SNE techniques.</p>"
+            "</div>"
+            "<div style='background:#15365B;padding:25px;"
+            "border-radius:14px;border:1px solid #D4AF37;'>"
+            "<h3 style='color:#E5C76B;'>📈 Business Insights</h3>"
+            "<p style='color:white;'>Understand how vehicle age, "
+            "mileage and engine size relate to the market.</p>"
+            "</div>",
+            unsafe_allow_html=True
+        )
 
 
 # ==================================================
