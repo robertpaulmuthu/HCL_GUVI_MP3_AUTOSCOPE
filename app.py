@@ -638,66 +638,114 @@ elif selected == "Price Prediction":
             # ==========================================
 
             st.markdown("---")
-
             st.subheader("📊 Why This Price?")
 
-
-            # Convert sparse matrix into dense array for SHAP
+            # Convert sparse matrix into dense array
             dense_data = transformed_data.toarray()
 
-            # Create SHAP explainer
+            # Calculate SHAP values
             explainer = shap.TreeExplainer(model)
+            shap_values = explainer.shap_values(dense_data)
 
-            # Calculate feature contributions
-            shap_values = explainer.shap_values(
-                dense_data
-            )
-
-
+            # Get feature names
             feature_names = preprocessor.get_feature_names_out()
 
-            shap_values = np.array(shap_values).reshape(-1)
+            # Convert SHAP values into a flat array
+            shap_values = np.asarray(shap_values).reshape(-1)
 
+            # Create contribution DataFrame
             shap_df = pd.DataFrame({
                 "Feature": feature_names,
                 "Contribution": shap_values
             })
 
+            # Identify price impact
             shap_df["Impact"] = shap_df["Contribution"].apply(
                 lambda x: "Increases Price" if x > 0 else "Decreases Price"
             )
 
+            # Absolute contribution
             shap_df["Absolute_Impact"] = shap_df["Contribution"].abs()
 
+            # Select Top 12 important features
             top_features = shap_df.sort_values(
                 by="Absolute_Impact",
-                ascending=False
-            ).head(10)
+                ascending=True
+            ).tail(12)
 
-            st.write(
-                "The chart shows how each important vehicle feature "
-                "influences the predicted price."
+            # Assign bar colours
+            bar_colors = [
+                "red" if value > 0 else "blue"
+                for value in top_features["Contribution"]
+            ]
+
+            # Create large horizontal chart
+            fig, ax = plt.subplots(figsize=(13, 8))
+
+            bars = ax.barh(
+                top_features["Feature"],
+                top_features["Contribution"],
+                color=bar_colors,
+                height=0.65
             )
 
-            st.bar_chart(
-                top_features.set_index("Feature")[["Contribution"]],
-                horizontal=True
+            # Add contribution values to bars
+            for bar, value in zip(bars, top_features["Contribution"]):
+                ax.text(
+                    value,
+                    bar.get_y() + bar.get_height() / 2,
+                    f" £{value:+,.2f}",
+                    va="center",
+                    ha="left" if value >= 0 else "right",
+                    fontsize=10,
+                    fontweight="bold"
+                )
+
+            # Chart formatting
+            ax.axvline(x=0, color="black", linewidth=1)
+
+            ax.set_title(
+                "Top 12 Features Affecting This Car's Predicted Price",
+                fontsize=15,
+                fontweight="bold"
             )
 
-            st.caption(
-                "Positive values increase the predicted price, "
-                "while negative values decrease it."
-            )
+            ax.set_xlabel("Impact on Predicted Price (£)", fontsize=11)
+            ax.set_ylabel("Vehicle Features", fontsize=11)
+
+            ax.grid(axis="x", linestyle="--", alpha=0.3)
+
+            plt.tight_layout()
+
+            # Display chart
+            st.pyplot(fig, use_container_width=True)
+
+            plt.close(fig)
+
+            # Explanation
+            st.markdown("""
+            **Understanding the chart:**
+
+            - 🔴 Red bars: Features increasing the predicted price.
+            - 🔵 Blue bars: Features decreasing the predicted price.
+            - Longer bars: Greater impact on the predicted price.
+            - Values: Estimated contribution of each feature in GBP (£).
+            """)
+
+            # Display detailed contribution table
+            st.subheader("Feature Contribution Details")
 
             st.dataframe(
-                top_features[
+                top_features.sort_values(
+                    by="Absolute_Impact",
+                    ascending=False
+                )[
                     ["Feature", "Contribution", "Impact"]
                 ].reset_index(drop=True),
                 use_container_width=True
             )
 
         except Exception as e:
-
             st.error(f"Prediction error: {e}")
 
 # ==================================================
