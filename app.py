@@ -67,15 +67,88 @@ st.markdown(
 
 st.divider()
 
-# Sidebar Navigation
-page = st.sidebar.radio(
-    "Navigation",
-    [
-        "Home",
-        "Price Prediction",
-        "Market Segmentation"
-    ]
-)
+# CUSTOM SIDEBAR DESIGN
+
+st.markdown("""
+<style>
+
+/* Main App Background */
+.stApp {
+    background: linear-gradient(135deg, #061426, #0B1D35, #102B49);
+    color: #FFFFFF;
+}
+
+/* Sidebar Background */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #071629, #102B49);
+    border-right: 1px solid #1E4975;
+}
+
+/* Sidebar Text */
+[data-testid="stSidebar"] * {
+    color: #EAF4FF;
+}
+
+/* Sidebar Buttons */
+[data-testid="stSidebar"] .stButton button {
+    width: 100%;
+    height: 48px;
+    border-radius: 10px;
+    border: 1px solid #25496E;
+    background-color: #122B49;
+    color: white;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* Button Hover */
+[data-testid="stSidebar"] .stButton button:hover {
+    background-color: #0878E8;
+    border-color: #28A5FF;
+    color: white;
+}
+
+/* Main Headings */
+h1, h2, h3 {
+    color: #FFFFFF;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
+# SIDEBAR BRANDING
+
+st.sidebar.markdown("""
+<div style="text-align:center; padding:20px 5px;">
+    <h1 style="color:#20A5FF; margin-bottom:0;">
+        AutoScope
+    </h1>
+    <p style="color:#A9C8E8; font-size:13px;">
+        UK Used Car Market Analytics
+    </p>
+</div>
+<hr style="border-color:#25496E;">
+""", unsafe_allow_html=True)
+
+
+# CUSTOM NAVIGATION
+
+if "page" not in st.session_state:
+    st.session_state.page = "Home"
+
+if st.sidebar.button("Home", key="nav_home"):
+    st.session_state.page = "Home"
+
+if st.sidebar.button("Price Prediction", key="nav_price"):
+    st.session_state.page = "Price Prediction"
+
+if st.sidebar.button("Market Segmentation", key="nav_market"):
+    st.session_state.page = "Market Segmentation"
+
+page = st.session_state.page
 
 # Home Page
 if page == "Home":
