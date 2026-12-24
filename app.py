@@ -1055,7 +1055,7 @@ elif selected == "Market Clustering":
     ).reset_index()
 
     # Assign meaningful names for K-Means
-    if selected_algorithm == "K-Means":
+    if clustering_algorithm == "K-Means":
 
         cluster_names = {
             0: "Value-Focused Segment",
