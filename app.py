@@ -204,6 +204,25 @@ def add_royal_theme():
         padding: 25px 0 10px 0;
     }}
 
+div[data-testid="stMetric"] {
+    background: linear-gradient(135deg, #15365B, #102B4C);
+    border: 1px solid #D4AF37;
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+}
+
+div[data-testid="stMetricLabel"] {
+    justify-content: center;
+    color: #E5C76B !important;
+}
+
+div[data-testid="stMetricValue"] {
+    justify-content: center;
+    color: #FFFFFF !important;
+    font-size: 32px;
+}
+
     </style>
     """, unsafe_allow_html=True)
 
@@ -382,93 +401,16 @@ if selected == "Home":
 
     st.subheader("UK Used Car Market Overview")
 
-
-   
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.markdown(
-            f"""
-            <div style="
-                background:linear-gradient(135deg,#15365B,#102B4C);
-                border:1px solid #D4AF37;
-                border-radius:14px;
-                padding:22px;
-                text-align:center;
-                box-shadow:0 4px 12px rgba(0,0,0,0.25);
-            ">
-                <p style="
-                    color:#E5C76B;
-                    font-size:16px;
-                    font-weight:bold;
-                    margin-bottom:8px;
-                ">TOTAL CARS</p>
-
-                <h2 style="
-                    color:#FFFFFF;
-                    font-size:32px;
-                    margin:0;
-                ">{len(data):,}</h2>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+        st.metric("TOTAL CARS", f"{len(data):,}")
 
     with col2:
-        st.markdown(
-            f"""
-            <div style="
-                background:linear-gradient(135deg,#15365B,#102B4C);
-                border:1px solid #D4AF37;
-                border-radius:14px;
-                padding:22px;
-                text-align:center;
-                box-shadow:0 4px 12px rgba(0,0,0,0.25);
-            ">
-                <p style="
-                    color:#E5C76B;
-                    font-size:16px;
-                    font-weight:bold;
-                    margin-bottom:8px;
-                ">CAR BRANDS</p>
-
-                <h2 style="
-                    color:#FFFFFF;
-                    font-size:32px;
-                    margin:0;
-                ">{data['brand'].nunique():,}</h2>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+        st.metric("CAR BRANDS", f"{data['brand'].nunique():,}")
 
     with col3:
-        st.markdown(
-            f"""
-            <div style="
-                background:linear-gradient(135deg,#15365B,#102B4C);
-                border:1px solid #D4AF37;
-                border-radius:14px;
-                padding:22px;
-                text-align:center;
-                box-shadow:0 4px 12px rgba(0,0,0,0.25);
-            ">
-                <p style="
-                    color:#E5C76B;
-                    font-size:16px;
-                    font-weight:bold;
-                    margin-bottom:8px;
-                ">CAR MODELS</p>
-
-                <h2 style="
-                    color:#FFFFFF;
-                    font-size:32px;
-                    margin:0;
-                ">{data['model'].nunique():,}</h2>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+        st.metric("CAR MODELS", f"{data['model'].nunique():,}")
 
     st.divider()
 
