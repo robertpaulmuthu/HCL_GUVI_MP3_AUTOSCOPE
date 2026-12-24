@@ -851,6 +851,29 @@ elif selected == "Market Segmentation":
                     use_container_width=True
                 )
 
+                st.subheader("Top 5 Brands by Cluster")
+
+                for cluster_id, cluster_name in {
+                    0: "Value",
+                    1: "Premium"
+                }.items():
+
+                    st.write(f"**{cluster_name} Segment**")
+
+                    top_brands = (
+                        data[data["KMeans_Cluster"] == cluster_id]
+                        ["brand"]
+                        .value_counts()
+                        .head(5)
+                    )
+
+                    st.bar_chart(top_brands)
+
+                    st.dataframe(
+                        top_brands.rename("Number of Cars"),
+                        use_container_width=True
+                    )
+
         except Exception as e:
 
             st.error(f"Segmentation error: {e}")
