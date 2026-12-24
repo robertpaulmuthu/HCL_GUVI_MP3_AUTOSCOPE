@@ -3,6 +3,7 @@ import streamlit as st
 import pandas as pd
 import joblib
 import os
+import shap
 
 from streamlit_option_menu import option_menu
 
@@ -631,6 +632,62 @@ elif selected == "Price Prediction":
                 f"This vehicle belongs to Cluster {cluster_number}."
             )
 
+            # ==========================================
+            # SHAP PRICE CONTRIBUTION
+            # ==========================================
+
+            st.markdown("---")
+
+            st.subheader("📊 Why This Price?")
+
+            explainer = shap.TreeExplainer(model)
+
+            shap_values = explainer.shap_values(
+                transformed_data
+            )
+
+            feature_names = preprocessor.get_feature_names_out()
+
+            shap_values = np.array(shap_values).reshape(-1)
+
+            shap_df = pd.DataFrame({
+                "Feature": feature_names,
+                "Contribution": shap_values
+            })
+
+            shap_df["Impact"] = shap_df["Contribution"].apply(
+                lambda x: "Increases Price" if x > 0 else "Decreases Price"
+            )
+
+            shap_df["Absolute_Impact"] = shap_df["Contribution"].abs()
+
+            top_features = shap_df.sort_values(
+                by="Absolute_Impact",
+                ascending=False
+            ).head(10)
+
+            st.write(
+                "The chart shows how each important vehicle feature "
+                "influences the predicted price."
+            )
+
+            st.bar_chart(
+                top_features.set_index("Feature")[["Contribution"]],
+                horizontal=True
+            )
+
+            st.caption(
+                "Positive values increase the predicted price, "
+                "while negative values decrease it."
+            )
+
+            st.dataframe(
+                top_features[
+                    ["Feature", "Contribution", "Impact"]
+                ].reset_index(drop=True),
+                use_container_width=True
+            )
+
         except Exception as e:
 
             st.error(f"Prediction error: {e}")
@@ -962,7 +1019,7 @@ elif selected == "Market Clustering":
             ],
             key="market_visualization_method"
         )
-        
+
     # ==================================================
     # CURRENT CLUSTERING SELECTION DISPLAY
     # ==================================================
@@ -990,7 +1047,7 @@ elif selected == "Market Clustering":
             f"<h2 style='text-align:center; color:#102B4C;'>{clustering_algorithm} | {visualization_method} Visualization</h2>",
             unsafe_allow_html=True
         )
-   
+
    # ==================================================
     # SELECT CLUSTER LABELS
     # ==================================================
