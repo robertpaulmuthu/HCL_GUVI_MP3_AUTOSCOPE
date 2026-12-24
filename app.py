@@ -1087,21 +1087,7 @@ elif selected == "Market Clustering":
     )
 
 
-    # Agglomerative Cluster Naming - Profile Check
 
-    if clustering_algorithm == "Agglomerative Clustering":
-
-        st.subheader("Agglomerative Cluster Profile")
-
-        st.write(
-            "Compare average price, year and mileage "
-            "to understand each cluster."
-        )
-
-        st.dataframe(
-            cluster_profile.round(2),
-            use_container_width=True
-        )
 
 # ==================================================
 # 12. FOOTER
