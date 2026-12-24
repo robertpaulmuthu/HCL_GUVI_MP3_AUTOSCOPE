@@ -1019,28 +1019,14 @@ elif selected == "Market Clustering":
         cluster_colors
     )
 
-    import plotly.express as px
+    # Display cluster distribution
 
-    fig = px.bar(
-        cluster_counts,
-        x="Cluster",
-        y="Number of Cars",
-        color="Cluster",
-        color_discrete_map=cluster_colors,
-        text="Number of Cars",
-        title="DBSCAN Cluster Distribution"
+    cluster_chart_data = cluster_counts.set_index("Cluster")
+
+    st.bar_chart(
+        cluster_chart_data["Number of Cars"],
+        color="#D4AF37"
     )
-
-    fig.update_layout(
-        template="plotly_dark",
-        showlegend=True,
-        xaxis_title="Cluster",
-        yaxis_title="Number of Cars"
-    )
-
-    st.plotly_chart(fig, use_container_width=True)
-
-
     
     # Display cluster statistics
 
