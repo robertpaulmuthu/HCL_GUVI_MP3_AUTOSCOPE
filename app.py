@@ -21,8 +21,9 @@ st.set_page_config(
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
+
 # ==================================================
-# 2. ROYAL THEME
+# 2. ROYAL NAVY BLUE + GOLD THEME
 # ==================================================
 
 def add_royal_theme():
@@ -39,17 +40,18 @@ def add_royal_theme():
     /* MAIN BACKGROUND */
 
     .stApp {{
-        background-image:
+        background:
             linear-gradient(
-                rgba(7, 12, 23, 0.91),
-                rgba(7, 12, 23, 0.94)
+                135deg,
+                rgba(7, 24, 48, 0.88),
+                rgba(11, 39, 72, 0.91)
             ),
             url("{bg_img}");
 
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
-        color: #F5F5F5;
+        color: #FFFFFF;
     }}
 
     [data-testid="stHeader"] {{
@@ -68,13 +70,13 @@ def add_royal_theme():
     /* SIDEBAR */
 
     section[data-testid="stSidebar"] {{
-        background-color: rgba(8, 14, 27, 0.98);
-        border-right: 1px solid rgba(212, 175, 55, 0.4);
+        background-color: rgba(10, 35, 65, 0.98);
+        border-right: 1px solid rgba(212, 175, 55, 0.55);
     }}
 
     .sidebar-title {{
         text-align: center;
-        color: #D4AF37;
+        color: #E5C76B;
         font-size: 29px;
         font-weight: 800;
         letter-spacing: 2px;
@@ -83,54 +85,59 @@ def add_royal_theme():
 
     .sidebar-subtitle {{
         text-align: center;
-        color: #A0AABF;
+        color: #C1D1E5;
         font-size: 12px;
         letter-spacing: 1px;
         margin-bottom: 25px;
     }}
 
-    /* MAIN HEADINGS */
+    /* HEADINGS */
 
     h1, h2, h3 {{
-        color: #D4AF37 !important;
+        color: #E5C76B !important;
         font-weight: 700 !important;
     }}
 
     p, label, li {{
-        color: #E0E5ED;
+        color: #F0F4FA;
     }}
 
-    /* ROYAL CARDS */
+    /* ROYAL BLUE CARDS */
 
     .royal-card {{
-        background: rgba(18, 25, 43, 0.88);
-        border: 1px solid rgba(212, 175, 55, 0.35);
+        background: linear-gradient(
+            135deg,
+            rgba(21, 54, 91, 0.96),
+            rgba(13, 42, 75, 0.96)
+        );
+
+        border: 1px solid rgba(212, 175, 55, 0.45);
         border-radius: 15px;
         padding: 22px;
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
         margin-bottom: 18px;
     }}
 
     .royal-card p {{
-        color: #D5DCE8;
+        color: #DCE7F5;
         font-size: 15px;
     }}
 
     /* METRICS */
 
     [data-testid="stMetric"] {{
-        background: rgba(18, 25, 43, 0.90);
-        border: 1px solid rgba(212, 175, 55, 0.4);
+        background: rgba(19, 52, 88, 0.94);
+        border: 1px solid rgba(212, 175, 55, 0.50);
         border-radius: 13px;
         padding: 20px;
     }}
 
     [data-testid="stMetricLabel"] {{
-        color: #C7CEDA !important;
+        color: #DCE7F5 !important;
     }}
 
     [data-testid="stMetricValue"] {{
-        color: #D4AF37 !important;
+        color: #E5C76B !important;
         font-size: 30px !important;
         font-weight: 750 !important;
     }}
@@ -139,8 +146,15 @@ def add_royal_theme():
 
     .stSelectbox label,
     .stNumberInput label {{
-        color: #F0DFA8 !important;
+        color: #F2DFA6 !important;
         font-weight: 600;
+    }}
+
+    .stSelectbox div[data-baseweb="select"] > div,
+    .stNumberInput input {{
+        background-color: #15365B !important;
+        color: #FFFFFF !important;
+        border-color: rgba(212, 175, 55, 0.45) !important;
     }}
 
     /* BUTTONS */
@@ -148,9 +162,13 @@ def add_royal_theme():
     div.stButton > button,
     div.stFormSubmitButton > button {{
         background: linear-gradient(
-            90deg, #B8860B, #D4AF37, #F1C40F
+            90deg,
+            #B8860B,
+            #D4AF37,
+            #F2D675
         );
-        color: #0B101D !important;
+
+        color: #102B4C !important;
         font-weight: 800;
         border: none;
         border-radius: 9px;
@@ -160,19 +178,28 @@ def add_royal_theme():
 
     div.stButton > button:hover,
     div.stFormSubmitButton > button:hover {{
-        box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        box-shadow: 0 0 18px rgba(212, 175, 55, 0.55);
         transform: scale(1.01);
+    }}
+
+    /* DATAFRAME */
+
+    [data-testid="stDataFrame"] {{
+        border: 1px solid rgba(212, 175, 55, 0.35);
+        border-radius: 10px;
     }}
 
     /* DIVIDER */
 
     hr {{
-        border-color: rgba(212, 175, 55, 0.35);
+        border-color: rgba(212, 175, 55, 0.40);
     }}
+
+    /* FOOTER */
 
     .footer {{
         text-align: center;
-        color: #A0AABF;
+        color: #C1D1E5;
         font-size: 13px;
         padding: 25px 0 10px 0;
     }}
@@ -182,6 +209,7 @@ def add_royal_theme():
 
 
 add_royal_theme()
+
 
 
 # ==================================================
