@@ -1033,14 +1033,24 @@ elif selected == "Market Clustering":
     # CLUSTER PROFILE
     # ==================================================
 
-    st.subheader("Cluster Profile Analysis")
+    # ==================================================
+    # CLUSTER PROFILE
+    # ==================================================
 
-    profile_df = df.copy()
+    # Get original row positions from visualization dataset
+    sample_row_indices = clustering_visualization_df[
+        "Sample_Index"
+    ].astype(int).values
 
+    # Match cluster labels with original car records
+    profile_df = df.iloc[sample_row_indices].copy()
+
+    # Add selected algorithm's cluster labels
     profile_df["Cluster"] = clustering_visualization_df[
         cluster_column
     ].values
 
+    # Generate cluster profile
     cluster_profile = profile_df.groupby("Cluster").agg(
         Total_Cars=("price", "count"),
         Average_Price=("price", "mean"),
@@ -1048,47 +1058,12 @@ elif selected == "Market Clustering":
         Average_Mileage=("mileage", "mean")
     ).reset_index()
 
-    cluster_profile["Average_Price"] = (
-        cluster_profile["Average_Price"].round(2)
-    )
-
-    cluster_profile["Average_Year"] = (
-        cluster_profile["Average_Year"].round(0)
-    )
-
-    cluster_profile["Average_Mileage"] = (
-        cluster_profile["Average_Mileage"].round(0)
-    )
+    st.subheader("Cluster Profile Analysis")
 
     st.dataframe(
-        cluster_profile,
-        use_container_width=True,
-        hide_index=True
+        cluster_profile.round(2),
+        use_container_width=True
     )
-
-
-
-    # Display cluster statistics
-
-    col1, col2 = st.columns(2)
-
-    # Count actual clusters (excluding DBSCAN noise)
-    actual_cluster_count = plot_df[
-        plot_df["Cluster"] != "-1"
-    ]["Cluster"].nunique()
-
-    with col1:
-        st.metric(
-            "Total Records",
-            f"{len(plot_df):,}"
-        )
-
-    with col2:
-        st.metric(
-            "Number of Clusters",
-            actual_cluster_count
-        )
-
 
 # ==================================================
 # 12. FOOTER
