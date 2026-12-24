@@ -821,6 +821,36 @@ elif selected == "Market Segmentation":
                     use_container_width=True
                 )
 
+                st.subheader("Cluster Comparison")
+
+                cluster_comparison = (
+                    data.groupby("KMeans_Cluster")
+                    .agg({
+                        "price": "mean",
+                        "year": "mean",
+                        "mileage": "mean"
+                    })
+                    .rename(index={
+                        0: "Value",
+                        1: "Premium"
+                    })
+                    .rename(columns={
+                        "price": "Average Price (£)",
+                        "year": "Average Year",
+                        "mileage": "Average Mileage"
+                    })
+                    .round(2)
+                )
+
+                st.bar_chart(cluster_comparison)
+
+                st.write("Cluster Comparison Details:")
+
+                st.dataframe(
+                    cluster_comparison,
+                    use_container_width=True
+                )
+
         except Exception as e:
 
             st.error(f"Segmentation error: {e}")
