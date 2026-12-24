@@ -755,7 +755,7 @@ elif selected == "Market Segmentation":
             if cluster == 0:
 
                 st.subheader(
-                    "Budget / Older Cars"
+                    "Value-Focused Segment"
                 )
 
                 st.write(
@@ -766,7 +766,7 @@ elif selected == "Market Segmentation":
             elif cluster == 1:
 
                 st.subheader(
-                    "Higher-Value Cars"
+                    "Premium & Modern Segment"
                 )
 
                 st.write(
@@ -825,8 +825,8 @@ elif selected == "Market Segmentation":
                 )
 
                 cluster_counts.index = cluster_counts.index.map({
-                    0: "Budget / Older Cars",
-                    1: "Higher-Value Cars"
+                    0: "Value-Focused Segment",
+                    1: "Premium & Modern Segment"
                 })
 
                 st.bar_chart(cluster_counts)
@@ -985,6 +985,46 @@ elif selected == "Market Clustering":
         color="Cluster",
         size=20
     )
+
+
+    # ==================================================
+    # CLUSTER DISTRIBUTION
+    # ==================================================
+
+    st.subheader("Cluster Distribution")
+
+    cluster_counts = (
+        plot_df["Cluster"]
+        .value_counts()
+        .sort_index()
+        .reset_index()
+    )
+
+    cluster_counts.columns = ["Cluster", "Number of Cars"]
+
+    st.bar_chart(
+        cluster_counts,
+        x="Cluster",
+        y="Number of Cars",
+        color="#D4AF37"
+    )
+
+    # Display cluster statistics
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.metric(
+            "Total Records",
+            f"{len(plot_df):,}"
+        )
+
+    with col2:
+        st.metric(
+            "Number of Clusters",
+            plot_df["Cluster"].nunique()
+        )
+
 
 
 # ==================================================
