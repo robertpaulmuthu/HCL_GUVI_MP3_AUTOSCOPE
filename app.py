@@ -941,45 +941,16 @@ elif selected == "Market Clustering":
             key="market_visualization_method"
         )
 
-    # ==================================================
-    # CURRENT SELECTION DISPLAY
-    # ==================================================
+# ==================================================
+# CURRENT SELECTION DISPLAY
+# ==================================================
 
-    st.markdown(
-        f"""
-        <div style="
-            background: linear-gradient(135deg, #102B4C, #15365B);
-            border: 2px solid #D4AF37;
-            border-radius: 14px;
-            padding: 20px;
-            margin: 18px 0 25px 0;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.20);
-        ">
+with st.container(border=True):
 
-            <div style="
-                color: #D4AF37;
-                font-size: 13px;
-                font-weight: 700;
-                letter-spacing: 1.5px;
-                margin-bottom: 10px;
-            ">
-                CURRENT CLUSTERING SELECTION
-            </div>
+    st.caption("CURRENT CLUSTERING SELECTION")
 
-            <div style="
-                color: #FFFFFF;
-                font-size: 21px;
-                font-weight: 700;
-            ">
-                {clustering_algorithm}
-                <span style="color: #D4AF37;"> | </span>
-                {visualization_method} Visualization
-            </div>
-
-        </div>
-        """,
-        unsafe_allow_html=True
+    st.subheader(
+        f"{clustering_algorithm} | {visualization_method} Visualization"
     )
 
     # ==================================================
