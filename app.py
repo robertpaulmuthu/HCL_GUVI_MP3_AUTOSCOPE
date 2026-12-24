@@ -231,7 +231,7 @@ def load_clustering_visualization_data():
 
     file_path = os.path.join(
         BASE_DIR,
-        "autoscope_clustering_visualization.csv"
+        "autoscope_clustering_visualization_new.csv"
     )
 
     return pd.read_csv(file_path)
