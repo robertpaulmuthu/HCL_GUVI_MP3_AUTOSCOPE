@@ -366,6 +366,12 @@ with st.sidebar:
 if selected == "Home":
 
     st.markdown("""
+        st.write("HTML TEST - BELOW CARD")
+
+    st.markdown(
+        "<p style='color:#E5C76B;font-size:20px;'>ROYAL HTML TEST</p>",
+        unsafe_allow_html=True
+    )
     <div style="
         background-color:#15365B;
         padding:30px;
