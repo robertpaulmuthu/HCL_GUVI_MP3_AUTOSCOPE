@@ -4,6 +4,7 @@ import pandas as pd
 import joblib
 import os
 import shap
+import numpy as np
 
 from streamlit_option_menu import option_menu
 
